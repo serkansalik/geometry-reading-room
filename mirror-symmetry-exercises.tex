@@ -1,0 +1,368 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.82in,top=0.9in,bottom=0.85in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{182B30}
+\definecolor{teal}{HTML}{176B5C}
+\definecolor{muted}{HTML}{52686D}
+\definecolor{line}{HTML}{D4DFDC}
+\definecolor{soft}{HTML}{E6F2EE}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,unicode,pdfauthor={Geometry Reading Room},pdftitle={Mirror Symmetry: An Exercise Workbook},bookmarksopen=true]{hyperref}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{16pt}
+\setlength{\footskip}{28pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}GEOMETRY READING ROOM}
+\fancyhead[R]{\sffamily\small\color{muted}\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Mirror symmetry | Exercise workbook}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{0}
+\newcommand{\problem}[5]{%
+\par\noindent\begin{minipage}{\textwidth}
+\vspace{1pt}
+{\sffamily\color{teal}\bfseries #1\hspace{0.65em}}{\large\bfseries #2}\hfill{\sffamily\footnotesize\color{muted}\MakeUppercase{#3}}\par
+#4\par
+{\small\color{muted}\textsf{\textbf{Hint.}}\enspace #5\par}
+\vspace{5pt}{\color{line}\hrule height 0.35pt}
+\end{minipage}\par\vspace{6pt}}
+\begin{document}
+\thispagestyle{empty}
+\color{ink}
+{\sffamily\small\bfseries\color{teal}THE GEOMETRY READING ROOM}\par
+\vspace{0.5cm}
+{\fontsize{34}{40}\selectfont\bfseries Mirror Symmetry\par}
+\vspace{0.1cm}
+{\fontsize{22}{28}\selectfont\color{teal}An Exercise Workbook\par}
+\vspace{0.45cm}
+{\large 104 original problems across the eight mathematical roadmap stages.\par}
+\vspace{0.15cm}
+Designed for a reader with a background in complex and Kähler geometry who is developing the symplectic, enumerative, and homological tools of mirror symmetry. The exercises emphasize explicit geometries, computations, proof techniques, and reading primary sources. 
+\par\vspace{0.25cm}
+\noindent{\color{teal}\rule{\textwidth}{1pt}}\par
+\textbf{How to use this workbook.} Start with foundational and core problems. Challenge exercises may require the stated reference or theorem; do not treat research-level results as elementary deductions. Hints suggest a starting point rather than giving solutions. Use the stage checkpoints on the website to decide when to move on. Sign and normalization conventions are indicated where needed; distinguish rigorous deductions from conjectural or physical interpretations.
+\vspace{0.10cm}
+\tableofcontents
+\vfill
+\small\textsf{Online roadmap:}\quad\url{https://serkansalik.github.io/geometry-reading-room/#roadmap}
+\clearpage
+
+\section*{Stage 1. Calabi-Yau geometry and the mirror puzzle}
+
+\addcontentsline{toc}{section}{Stage 1. Calabi-Yau geometry and the mirror puzzle}
+
+\markboth{Calabi-Yau geometry}{}
+
+{\small\sffamily\color{muted}13 exercises \quad\textbullet\quad 2 weeks in the roadmap}\par
+
+Exploit your Kähler background to formulate the mirror phenomenon precisely before learning new machinery.\par\vspace{5pt}{\color{teal}\hrule height 0.8pt}\vspace{8pt}
+
+\problem{1.01}{Adjunction revisited}{Foundation}{Let $X_d\subset\mathbf P^{n+1}$ be a smooth hypersurface of degree $d$. Use the conormal sequence and determinant line bundles to compute $K_{X_d}$. In which degree is the canonical bundle trivial? Apply this to a plane cubic, a quartic surface and a quintic threefold.}{Recall $K_{\mathbf P^{n+1}}\simeq\mathcal O(-n-2)$ and the conormal line $\mathcal O_X(-d)$.}
+
+\problem{1.02}{Ricci form and volume}{Foundation}{On a compact connected Kähler manifold $(X,\omega)$ with nowhere-vanishing holomorphic $n$-form $\Omega$, show that $\rho_\omega=-i\partial\bar\partial\log(\omega^n/(i^{n^2}\Omega\wedge\overline\Omega))$. Deduce that Ricci flatness is equivalent to the displayed ratio being constant.}{Work in holomorphic coordinates and use compactness to rule out nonconstant real pluriharmonic functions.}
+
+\problem{1.03}{Fixing the Monge-Ampère constant}{Core}{Let $X$ be as above and fix a Kähler class represented by $\omega_0$. Suppose $\omega_\varphi=\omega_0+i\partial\bar\partial\varphi$ is Kähler and Ricci-flat. Determine the normalization constant in $\omega_\varphi^n=c\,i^{n^2}\Omega\wedge\overline\Omega$. Prove uniqueness modulo constants of smooth potentials solving this equation, without invoking existence.}{Integrate first. Subtract two equations, factor the difference of top powers, integrate against the potential difference and use positivity of the mixed forms.}
+
+\problem{1.04}{The quintic Euler characteristic}{Core}{For a smooth quintic $X\subset\mathbf P^4$, compute $c_1,c_2,c_3$ using its tangent-normal sequence. Using $\int_X H^3=5$, determine $\chi(X)$. Assuming the Lefschetz hyperplane theorem and Hodge symmetry, derive $h^{1,1}$ and $h^{2,1}$.}{Expand $(1+H)^5/(1+5H)$ only through degree three; use $h^{3,0}=1$ and the Euler characteristic.}
+
+\problem{1.05}{Infinitesimal deformations of a quintic}{Core}{Let $X=(F=0)$ be a smooth quintic in $\mathbf P^4$ and use the normal sequence $0\to T_X\to T_{\mathbf P^4}|_X\to\mathcal O_X(5)\to0$. Assuming the usual line-bundle cohomology of projective space, show $H^1(T_{\mathbf P^4}|_X)=0$ and $h^0(T_{\mathbf P^4}|_X)=24$. Deduce that the space of infinitesimal quintic deformations modulo projective changes has dimension 101, justifying why $H^0(T_X)=0$.}{Restrict the Euler sequence; use contraction $T_X\simeq\Omega_X^2$ and Lefschetz to show $h^{2,0}=0$.}
+
+\problem{1.06}{Contraction with the volume form}{Core}{For a Calabi-Yau $n$-fold with trivialization $\Omega$ of $K_X$, construct an isomorphism $T_X\to\Omega_X^{n-1}$. Check directly that its extension to Dolbeault forms commutes with $\bar\partial$ up to the chosen sign convention. Explain why it identifies infinitesimal complex deformations with $H^{n-1,1}(X)$.}{Check the map in holomorphic coordinates, where $\Omega=f\,dz_1\wedge\cdots\wedge dz_n$.}
+
+\problem{1.07}{A family of elliptic curves}{Foundation}{Let $E_\tau=\mathbf C/(\mathbf Z+\tau\mathbf Z)$, $\operatorname{Im}\tau>0$. Calculate the periods of $dz$ over the natural cycles. Write $dz=dx+\tau dy$ in a fixed differentiable marking and compute the derivative of its cohomology class with respect to $\tau$. Show that the derivative gives a nonzero class modulo $H^{1,0}$.}{Identify all tori differentiably with $\mathbf R^2/\mathbf Z^2$ and use the fixed basis $[dx],[dy]$.}
+
+\clearpage
+
+\problem{1.08}{Monodromy around a puncture}{Core}{Over $0<|q|<1$, describe the elliptic family $E_q=\mathbf C^*/q^{\mathbf Z}$ using $q=e^{2\pi i\tau}$. Determine the monodromy on the homology basis obtained from $1,\tau$ under a positive loop around zero. Compute $N=\log T$ and its nilpotency index.}{A loop shifts a local branch of $\tau$ by one; use $(T-I)^2=0$.}
+
+\problem{1.09}{The complexified Kähler parameter}{Foundation}{On the marked real torus $\mathbf R^2/\mathbf Z^2$, let $\omega=A\,dx\wedge dy$ with $A>0$, and $B=b\,dx\wedge dy$. Parameterize $B+i\omega$ modulo integral shifts of $B$. Explain why this parameter space resembles the cusp coordinate of the elliptic complex moduli problem.}{Integrate over the oriented fundamental class and exponentiate with $e^{2\pi i(b+iA)}$.}
+
+\problem{1.10}{Infinitesimal period variation}{Challenge}{For a smooth proper holomorphic family of compact Kähler manifolds, assume Gauss-Manin parallel transport and local differentiable trivializations. Starting with a smooth family of holomorphic top forms, use the first-order variation of the $(1,0)$-cotangent subspaces to explain why the derivative of $[\Omega]$ belongs to $H^{n,0}\oplus H^{n-1,1}$, and identify its second component via the Kodaira-Spencer class.}{Differentiate the wedge of $n$ local $(1,0)$ forms. Changing the differentiable trivialization changes the representative by an exact form.}
+
+\problem{1.11}{Mirror Hodge bookkeeping}{Core}{Suppose two Calabi-Yau threefolds satisfy the expected mirror relation $h^{p,q}(X)=h^{3-p,q}(Y)$. Given the quintic Hodge numbers, draw the mirror Hodge diamond, compute its Euler characteristic, and compare the dimensions of its complex and Kähler deformation spaces with those of the quintic. Clearly distinguish assumptions from conclusions.}{Use Hodge and Serre duality and the result of the Euler-characteristic problem.}
+
+\problem{1.12}{A local Kähler deformation computation}{Core}{Let $X$ be a compact Kähler manifold and $\eta$ a real closed $(1,1)$ form. Prove that $\omega+t\eta$ is Kähler for all sufficiently small real $t$. Show how the volume polynomial $\int_X(\omega+t\eta)^n/n!$ determines initial volume variation in the direction $[\eta]$.}{Uniform positivity follows from compactness; use the binomial theorem.}
+
+\problem{1.13}{Monge-Ampère linearization}{Challenge}{For a smooth Kähler potential $\varphi$ with $\omega_\varphi>0$, linearize $\log(\omega_\varphi^n/\omega_0^n)$ in a direction $u$. Prove ellipticity of the resulting operator on real functions and identify its kernel on a compact connected manifold. Explain why constants must be fixed before applying an implicit-function argument.}{Differentiate $\log\det(g_{j\bar k}+t u_{j\bar k})$ and use the maximum principle.}
+
+\clearpage
+
+\section*{Stage 2. The B-model through coherent sheaves and derived geometry}
+
+\addcontentsline{toc}{section}{Stage 2. The B-model through coherent sheaves and derived geometry}
+
+\markboth{Coherent sheaves and derived geometry}{}
+
+{\small\sffamily\color{muted}13 exercises \quad\textbullet\quad 4-5 weeks in the roadmap}\par
+
+Make derived categories a usable geometric tool, centered on actual varieties, rather than spending weeks on abstract categorical formalism.\par\vspace{5pt}{\color{teal}\hrule height 0.8pt}\vspace{8pt}
+
+\problem{2.01}{A skyscraper resolution}{Foundation}{Let $C$ be a smooth connected projective complex curve and $p\in C$. Construct a two-term locally free resolution of $\mathcal O_p$ from the ideal sheaf of $p$. Verify exactness locally at $p$ and away from it.}{The ideal is the invertible sheaf $\mathcal O_C(-p)$; choose a uniformizer at $p$.}
+
+\problem{2.02}{Ext at a point}{Core}{Using the divisor resolution, compute $\operatorname{Ext}^i_C(\mathcal O_p,\mathcal O_p)$ for every $i\ge0$. Identify the degree-one vector space intrinsically in terms of the tangent line at $p$.}{Apply derived Hom; the restriction of the defining section to $p$ vanishes.}
+
+\problem{2.03}{A pair of nonisomorphic objects}{Foundation}{Consider the complexes $[\mathbf C\xrightarrow{1}\mathbf C]$ and $[\mathbf C\xrightarrow{0}\mathbf C]$ in degrees zero and one. Compute their cohomology. Decide which represents the zero object in the derived category and explain why their underlying graded vector spaces do not decide the answer.}{A bounded acyclic complex becomes zero after quasi-isomorphisms are inverted.}
+
+\problem{2.04}{Splitting over a field}{Core}{Show that any bounded complex of finite-dimensional vector spaces is homotopy equivalent to the direct sum of its cohomology spaces placed in their respective degrees. Give an explicit contracting homotopy on the remaining summands.}{Choose complements to the boundaries in the cycles and complements to the cycles in each vector space.}
+
+\problem{2.05}{Mapping cones concretely}{Core}{For a morphism of cochain complexes $f:A^\bullet\to B^\bullet$, define $\operatorname{Cone}(f)^n=B^n\oplus A^{n+1}$ with differential $(b,a)\mapsto(d_Bb+f(a),-d_Aa)$. Check that it squares to zero and identify the cohomology exact sequence furnished by the cone. Apply this to the inclusion $\mathcal O_C(-p)\to\mathcal O_C$.}{There is a short exact sequence of complexes with outer terms $B^\bullet$ and $A^\bullet[1]$.}
+
+\problem{2.06}{Line bundles on the projective line}{Core}{Compute $\operatorname{Ext}^i_{\mathbf P^1}(\mathcal O(a),\mathcal O(b))$ for all integers $a,b$ and $i\ge0$. Give explicit dimensions, including the boundary cases $b-a=-1,-2$.}{Use $H^i(\mathcal O(b-a))$ and Riemann-Roch or the two-affine-cover calculation.}
+
+\problem{2.07}{A derived fiber}{Core}{Let $R=\mathbf C[t]$ and $k=R/(t)$. Compute $k\otimes_R^{\mathbf L}k$ as a complex of $k$-vector spaces. Compare it with $k\otimes_Rk$. Explain geometrically why the derived object detects a self-intersection of the origin.}{Resolve one copy of $k$ by $R\xrightarrow{t}R$ before tensoring.}
+
+\clearpage
+
+\problem{2.08}{Disjoint support}{Core}{Let $p\ne q$ on a smooth projective complex curve $C$. Prove $\operatorname{Ext}^i_C(\mathcal O_p,\mathcal O_q)=0$ for all $i$. Compare with the same-point computation.}{The section defining $p$ restricts to a nonzero scalar in the fiber at $q$.}
+
+\problem{2.09}{Extensions on an elliptic curve}{Core}{Let $E$ be a smooth elliptic curve. Compute $\operatorname{Ext}^1_E(\mathcal O_E,\mathcal O_E)$. Show that a nonzero extension $0\to\mathcal O_E\to F\to\mathcal O_E\to0$ satisfies $h^0(F)=1$, hence differs from the split rank-two bundle.}{The connecting map on $H^0(\mathcal O_E)$ sends the unit section to the extension class.}
+
+\problem{2.10}{Serre duality for branes}{Core}{Assume Serre duality for a smooth projective Calabi-Yau $n$-fold $X$. For locally free sheaves $A,B$, formulate the duality pairing between $\operatorname{Ext}^i(A,B)$ and $\operatorname{Ext}^{n-i}(B,A)$. Verify the dimensions agree for $A=B=\mathcal O_E$ on an elliptic curve.}{Use the composition product and trace to the top-degree cohomology of the canonical bundle.}
+
+\problem{2.11}{The identity Fourier-Mukai kernel}{Core}{For a smooth projective variety $X$ let $p_1,p_2:X\times X\to X$ be projections and $\Delta:X\hookrightarrow X\times X$ the diagonal. Show that $Rp_{2*}(Lp_1^*F\otimes^{\mathbf L}\mathcal O_\Delta)\simeq F$ for perfect complexes $F$. You may use the projection formula.}{Use $\mathcal O_\Delta=\Delta_*\mathcal O_X$ and $p_2\circ\Delta=p_1\circ\Delta=\mathrm{id}_X$.}
+
+\problem{2.12}{The diagonal resolution}{Challenge}{On $\mathbf P^1\times\mathbf P^1$, show that the diagonal is cut out by a section of $\mathcal O(1,1)$. Apply the resulting exact sequence to the integral transform of a bounded perfect complex $F$, deriving a triangle expressing $F$ through $\mathcal O(-1),\mathcal O$ and finite-dimensional cohomology complexes.}{Use the identity kernel and compute the transforms of the two external tensor products in the diagonal resolution.}
+
+\problem{2.13}{A point on the dual elliptic curve}{Challenge}{Let $E$ be an elliptic curve, $\widehat E=\operatorname{Pic}^0(E)$, and $\mathcal P$ the normalized Poincaré line bundle on $E\times\widehat E$. Compute the Fourier-Mukai transform of $\mathcal O_p$ and describe why its value depends on $p$. You may assume the standard biduality $E\cong\operatorname{Pic}^0(\widehat E)$.}{The derived pullback of the skyscraper is the structure sheaf of $\{p\}\times\widehat E$ because the projection is flat.}
+
+\clearpage
+
+\section*{Stage 3. The symplectic side: geometry before Floer theory}
+
+\addcontentsline{toc}{section}{Stage 3. The symplectic side: geometry before Floer theory}
+
+\markboth{Symplectic geometry}{}
+
+{\small\sffamily\color{muted}13 exercises \quad\textbullet\quad 3-4 weeks in the roadmap}\par
+
+Develop the symplectic language needed to understand the A-model and the analytic foundations needed for pseudoholomorphic curves.\par\vspace{5pt}{\color{teal}\hrule height 0.8pt}\vspace{8pt}
+
+\problem{3.01}{Lagrangian linear algebra}{Foundation}{In a real symplectic vector space $(V,\omega)$ of dimension $2n$, prove $\dim W+\dim W^\omega=2n$. Deduce that an isotropic $n$-plane is Lagrangian and that a symplectic orthogonal complement of a symplectic subspace is symplectic.}{Use the isomorphism $V\to V^*$ given by contraction with $\omega$.}
+
+\problem{3.02}{Cotangent graphs}{Foundation}{Give $T^*Q$ its canonical one-form $\lambda$ and choose $\omega=-d\lambda$. Prove the graph of a smooth one-form $\alpha$ is Lagrangian exactly when $d\alpha=0$, and is exact precisely when $\alpha$ is exact.}{Pull back $\lambda$ under the section $\alpha$.}
+
+\problem{3.03}{Hamiltonian vector fields}{Core}{On $\mathbf R^{2n}$ with $\omega=\sum_i dq_i\wedge dp_i$, define $X_H$ by $\iota_{X_H}\omega=dH$. Derive Hamilton's equations and prove the time-dependent Hamiltonian flow preserves $\omega$ wherever defined.}{Use Cartan's formula and compare coefficients of $dq_i,dp_i$.}
+
+\problem{3.04}{Translation versus Hamiltonian motion}{Core}{On $T^2=\mathbf R^2/\mathbf Z^2$ with $\omega=dx\wedge dy$, consider a translation isotopy with constant vector field $a\partial_x+b\partial_y$. Determine precisely when this isotopy is generated by a globally defined real Hamiltonian. Explain why a periodic coordinate cannot serve as such a Hamiltonian.}{Compute $\iota_X\omega$ and integrate along the two primitive cycles.}
+
+\problem{3.05}{Moser's argument}{Core}{Let $M$ be compact without boundary and let $\omega_t$ be a smooth path of symplectic forms for $0\le t\le1$. Suppose $\dot\omega_t=d\sigma_t$ for a smooth family of one-forms. Construct a smooth isotopy $\phi_t$ satisfying $\phi_t^*\omega_t=\omega_0$. Explain where compactness is used.}{Solve $\iota_{X_t}\omega_t=-\sigma_t$ and differentiate the pullback.}
+
+\problem{3.06}{A local Darboux proof}{Challenge}{Let $\omega$ be symplectic near $0\in\mathbf R^{2n}$ and equal to the standard form at the origin. On a small ball, show the convex path between the constant form and $\omega$ is nondegenerate. Use the radial homotopy operator to find primitives vanishing at the origin and implement a local version of Moser's argument. Justify shrinking the domain for the isotopy.}{The difference of forms is closed and zero at the origin; the radial primitive vanishes to second order.}
+
+\problem{3.07}{Constructing compatible structures}{Core}{Let $(V,\omega)$ be symplectic and $h$ a positive inner product. Define $A$ by $h(Au,v)=\omega(u,v)$. Show $A$ is skew-adjoint and invertible, and that $J=(-A^2)^{-1/2}A$ satisfies $J^2=-I$ and is compatible with $\omega$.}{Use functional calculus for the positive symmetric operator $-A^2$, which commutes with $A$.}
+
+\clearpage
+
+\problem{3.08}{The area-energy identity}{Core}{Let $(M,\omega,J)$ have $J$ compatible with $\omega$, with metric $g(v,w)=\omega(v,Jw)$. For a smooth map from an oriented Riemann surface $(\Sigma,j)$ equipped with a $j$-compatible metric, derive $E(u)=\int_\Sigma u^*\omega+\int_\Sigma|\bar\partial_Ju|^2$ under the conventions $E=\frac12\int|du|^2$ and $\bar\partial_Ju=\frac12(du+J\circ du\circ j)$.}{Evaluate on an oriented orthonormal pair $(e,je)$, using that $J$ is an isometry.}
+
+\problem{3.09}{Exactness prevents bubbles}{Core}{Let $(M,d\lambda)$ be exact and $J$ compatible. Prove every $J$-holomorphic sphere is constant. If $L$ is an exact Lagrangian, prove every $J$-holomorphic disk with boundary in $L$ is constant. Explain why these arguments alone do not establish compactness of all moduli spaces.}{Combine Stokes' theorem with the energy identity and $\lambda|_L=df$.}
+
+\problem{3.10}{Straight curves on a torus}{Core}{For primitive integer vectors $(a,b)$ and $(c,d)$ with nonzero determinant, consider two translated straight circles on the standard symplectic torus. Compute their oriented intersection number and show that their geometric number of intersections equals $|ad-bc|$.}{Count cosets of the image lattice under the integer matrix with these columns.}
+
+\problem{3.11}{Maslov winding in dimension one}{Core}{Identify the space of Lagrangian lines in $\mathbf C$ with $\mathbf RP^1$. For a loop $L(t)=e^{i\theta(t)}\mathbf R$, define its Maslov index as the winding of $e^{2i\theta(t)}$. Compute the index for the oriented unit-circle tangent line and explain why a half-turn of a line already yields a generator.}{The line is unchanged when its angle increases by $\pi$.}
+
+\problem{3.12}{Concentration of holomorphic energy}{Core}{For $u_k:\mathbf P^1\to\mathbf P^1$, $u_k(z)=kz$, use the standard normalized Fubini-Study area form. Show the maps converge on compact subsets of $\mathbf P^1\setminus\{0\}$ to the constant infinity, yet every map has energy equal to the total sphere area. Identify where the energy concentrates and produce a rescaling displaying the lost map.}{Use invariance of the integral under the degree-one map; rescale the coordinate by $1/k$.}
+
+\problem{3.13}{A symplectic obstruction by degree}{Challenge}{Let $u:X\to Y$ be a smooth map of closed connected oriented symplectic four-manifolds with $u^*\omega_Y=\omega_X$. Show $du$ is invertible at each point and $u$ is a finite covering. If both manifolds are simply connected, show it is a diffeomorphism. Compare their symplectic volumes.}{Nondegeneracy forces injectivity of $du$; use properness and the top-degree integral.}
+
+\clearpage
+
+\section*{Stage 4. Closed-string mirror symmetry: quantum cohomology and the quintic}
+
+\addcontentsline{toc}{section}{Stage 4. Closed-string mirror symmetry: quantum cohomology and the quintic}
+
+\markboth{Quantum cohomology}{}
+
+{\small\sffamily\color{muted}13 exercises \quad\textbullet\quad 4-5 weeks in the roadmap}\par
+
+Understand the original enumerative prediction in a form that can be computed and proved.\par\vspace{5pt}{\color{teal}\hrule height 0.8pt}\vspace{8pt}
+
+\problem{4.01}{Expected dimension from Riemann-Roch}{Core}{Let $X$ be a smooth projective complex variety of dimension $n$ and $f:C\to X$ a nonconstant map from a smooth genus-$g$ curve representing $\beta$. Derive the virtual complex dimension of stable maps with $k$ markings as $(1-g)(n-3)+\int_\beta c_1(T_X)+k$. Interpret the result as an index, not necessarily an actual dimension.}{Use Riemann-Roch on $f^*T_X$ and subtract infinitesimal automorphisms of the domain from its deformation and marking dimensions.}
+
+\problem{4.02}{Stability in genus zero}{Foundation}{Consider a connected nodal genus-zero curve mapped to a smooth projective variety. Explain why a contracted irreducible component must carry at least three special points (nodes or markings) for the map to have finite automorphism group. Give examples of stable and unstable trees of components.}{The automorphism group of $\mathbf P^1$ fixing fewer than three distinct points has positive dimension.}
+
+\problem{4.03}{Degree-one maps to the line}{Core}{Describe $\overline M_{0,0}(\mathbf P^1,1)$ and $\overline M_{0,1}(\mathbf P^1,1)$ as sets of isomorphism classes. Justify why no contracted trees occur for these marking numbers. Determine the evaluation map for one marking.}{Use that the unique degree-one component maps isomorphically and a contracted leaf would require two or more markings.}
+
+\problem{4.04}{The quantum product of the line}{Core}{Let $H$ be the point class in $H^2(\mathbf P^1)$. Assuming the definition of the genus-zero three-point quantum product and the dimension constraint, show $H\star H=q$. Explain why the degree-one invariant is one by imposing three distinct point conditions.}{Each degree-one map is an isomorphism; distinct evaluation constraints uniquely determine its marked map up to domain isomorphism.}
+
+\problem{4.05}{The line-count constraint}{Core}{For $X=\mathbf P^n$, use the virtual dimension formula to determine for which degrees a three-point invariant with insertions $H^a,H^b,H^c$ can be nonzero. Explain why degree-zero invariants reproduce classical intersection numbers.}{Each hyperplane insertion has complex codimension one; compare $a+b+c$ to $n+(n+1)d$.}
+
+\problem{4.06}{A quintic line as a zero locus}{Core}{Let $G=\operatorname{Gr}(2,5)$ with tautological bundle $S$. Show that a quintic form defines a section of $\operatorname{Sym}^5 S^*$ whose vanishing locus parameterizes projective lines contained in the quintic. Check that its rank equals $\dim_\mathbf C G$. State a sufficient condition for the zero locus to consist of finitely many reduced points.}{Restrict the polynomial to each two-dimensional subspace; apply transversality for a section of a vector bundle.}
+
+\problem{4.07}{Computing the 2875 lines}{Challenge}{Assume the standard Grassmannian integration formula $\int_{\operatorname{Gr}(2,5)}f(x,y)=[x^4y^3](x-y)f(x,y)$ for symmetric homogeneous polynomials of degree six in the Chern roots $x,y$ of $S^*$. Compute the top Chern integral of $\operatorname{Sym}^5S^*$ and deduce the number of lines on a general quintic if its section is transverse.}{The six Chern roots are $jx+(5-j)y$ for $j=0,1,\ldots,5$. Multiply the factors and extract the required coefficient.}
+
+\problem{4.08}{Generating a fundamental period}{Core}{Define $a_d=(5d)!/(d!)^5$, $\Pi_0(z)=\sum_{d\ge0}a_d z^d$, and $\theta=z\,d/dz$. Derive a recurrence for $a_d$ and show $[\theta^4-5z(5\theta+1)(5\theta+2)(5\theta+3)(5\theta+4)]\Pi_0=0$. Calculate $a_1,a_2$.}{Compare coefficients of $z^d$ and cancel the factor $5d$.}
+
+\problem{4.09}{Radius and singular points}{Core}{For the fundamental period above, compute the radius of convergence by the ratio test. Rewrite its differential operator using ordinary derivatives and find the coefficient of the fourth derivative. Locate the finite candidate singular points and distinguish that calculation from proving a classification of singularities.}{The highest term comes from $\theta^4$ in both parts.}
+
+\problem{4.10}{Logarithmic period and mirror coordinate}{Core}{Suppose $\Pi_1=\Pi_0\log z+\sum_{d\ge1}b_dz^d$ is a logarithmic solution near $z=0$. Set $q=\exp(\Pi_1/\Pi_0)$ and prove $q=z+b_1z^2+O(z^3)$. Show positive-loop monodromy changes the ratio by $2\pi i$ but leaves $q$ unchanged.}{Expand the quotient and exponential in power series.}
+
+\problem{4.11}{Multiple-cover arithmetic}{Core}{Suppose genus-zero coefficients satisfy $N_d=\sum_{k\mid d}n_{d/k}/k^3$. Derive the formulas for $n_1,n_2,n_3,n_4$ in terms of $N_1,\ldots,N_4$, and give a Möbius-inversion formula for general $d$. Explain why raw rational $N_d$ and integer curve-count predictions $n_d$ differ.}{The arithmetic function $k\mapsto k^{-3}$ has Dirichlet inverse $k\mapsto\mu(k)k^{-3}$.}
+
+\problem{4.12}{Quantum associativity as gluing}{Challenge}{Assume the splitting axiom for genus-zero Gromov-Witten invariants. Explain how the two boundary degenerations of four-pointed genus-zero curves corresponding to pairings $(12|34)$ and $(13|24)$ give the associativity identity for the small quantum product. Write the identity using a homogeneous basis and its Poincaré-dual basis, working only with even classes to avoid signs.}{Both boundary divisors on $\overline M_{0,4}\cong\mathbf P^1$ represent the same class; distribute the curve degree across the two components.}
+
+\problem{4.13}{The mirror theorem as a calculation}{Core}{Assume a mirror theorem identifies the A-model flat-coordinate Yukawa series with $5+\sum_{d\ge1}n_d d^3 q^d/(1-q^d)$. Explain how to recover the first three $n_d$ from the ordinary power-series coefficients. Relate these coefficients to the multiple-cover arithmetic exercise without identifying them directly with raw unweighted GW invariants.}{Expand each denominator as a geometric series and collect the terms of each degree.}
+
+\clearpage
+
+\section*{Stage 5. Lagrangian Floer theory and Fukaya categories}
+
+\addcontentsline{toc}{section}{Stage 5. Lagrangian Floer theory and Fukaya categories}
+
+\markboth{Lagrangian Floer theory}{}
+
+{\small\sffamily\color{muted}13 exercises \quad\textbullet\quad 4-5 weeks in the roadmap}\par
+
+Understand the geometric origin of higher compositions via holomorphic strips and polygons, sufficiently to read elementary HMS proofs.\par\vspace{5pt}{\color{teal}\hrule height 0.8pt}\vspace{8pt}
+
+\problem{5.01}{Exact graphs and the Morse model}{Core}{Let $Q$ be a closed Riemannian manifold and equip $T^*Q$ with $\omega=-d\lambda$, where $\lambda=p\,dq$. Take $L_0$ to be the zero section and $L_1=\operatorname{graph}(\epsilon df)$ for a Morse function $f$ and $\epsilon>0$. Show that intersections correspond to critical points and are transverse. Compute the action values using the primitives of $\lambda$ on both Lagrangians (specify your sign convention). Explain why these are the generators of a Morse-type Floer complex, without proving the analytic Floer-Morse comparison theorem.}{At a critical point the tangent graph is the graph of $\epsilon\operatorname{Hess}f$. The action is a difference of the two primitives, up to the convention for ordering.}
+
+\problem{5.02}{Exactness excludes bubbling}{Core}{Let $(M,\omega=d\theta)$ be exact and $L\subset M$ exact with $\theta|_L=df$. For a compatible $J$, prove that every smooth $J$-holomorphic sphere in $M$ and every smooth $J$-holomorphic disk with boundary on $L$ is constant. Which part of this argument ceases to hold for disks with boundary on two different exact Lagrangians?}{Combine Stokes' theorem with the area-energy identity. For a boundary made of arcs on different Lagrangians, primitive values at the endpoints need not cancel.}
+
+\problem{5.03}{Strip energy and action}{Core}{Let $L_0,L_1$ be compact exact Lagrangians in an exact symplectic manifold $(M,d\theta)$, with primitives $f_0,f_1$. A finite-energy $J$-holomorphic strip $u:\mathbb R\times[0,1]\to M$ has boundary on $L_0,L_1$ and converges to transverse intersections $x_-,x_+$ at its ends. Assume convergence is strong enough to apply Stokes to truncated strips. Derive an action-difference formula for $E(u)=\int u^*\omega$ and conclude that nonconstant strips strictly decrease an appropriately signed action.}{Orient $[a,b]\times[0,1]$ by $ds\wedge dt$; its lower boundary runs in increasing $s$, upper in decreasing $s$. Express the two arc integrals using $f_i$.}
+
+\problem{5.04}{Floer cochains from a surface diagram}{Core}{On $T^2=\mathbb R^2/\mathbb Z^2$ with its standard area form, take $L_0$ and $L_1$ to be straight embedded essential circles of primitive independent slopes $v_0,v_1$. Prove their intersection count is $|\det(v_0,v_1)|$. Show that no nonconstant holomorphic strip with boundary alternately on $L_0$ and $L_1$ can connect two intersections: lift a putative strip to $\mathbb R^2$ and use exactness there. State the resulting rank of the Floer cohomology in the standard unobstructed surface setting.}{The two boundary arcs lie in fixed affine lines in the universal cover. Distinct nonparallel lines have a single intersection, so both lifted ends coincide. Use Stokes and positivity.}
+
+\problem{5.05}{Flat local systems change cohomology}{Core}{On a circle $L=S^1$ let $E_a,E_b$ be rank-one complex local systems with holonomies $a,b\in\mathbb C^*$. Compute $H^*(L;\operatorname{Hom}(E_a,E_b))$ by a cellular cochain complex. In a model in which the same-Lagrangian Floer cohomology agrees with cohomology with these coefficients, interpret your result for branes with different holonomies.}{The one-cell coboundary is multiplication by $b/a-1$. Distinguish $a=b$ from $a\ne b$.}
+
+\problem{5.06}{Maslov index in the plane}{Core}{Identify the Lagrangian Grassmannian of $\mathbb C$ with $\mathbb R/\pi\mathbb Z$ by $\theta\mapsto e^{i\theta}\mathbb R$. Compute the Maslov index of the loop $\ell(t)=e^{ik\pi t}\mathbb R$ using the squared phase $e^{2i\theta}$. Apply this convention to the tangent lines along an oriented unit circle in $\mathbb C$. What obstruction does a nonzero Maslov class present to lifting the phase to a real-valued grading?}{Use the winding number of the squared phase; along the unit circle the tangent angle changes by $2\pi$.}
+
+\problem{5.07}{A Morse complex before Floer theory}{Core}{Give $S^1$ a Morse function with two minima and two maxima in cyclic alternating order. Over $\mathbb F_2$, compute the Morse chain differential and its homology by counting the downward gradient arcs. Explain what the analogues of critical points and gradient trajectories are in the Lagrangian intersection Floer complex.}{Each maximum flows along two arcs to its adjacent minima. Use the two-by-two differential matrix.}
+
+\problem{5.08}{Why the differential squares to zero}{Core}{Assume a regular, unobstructed Floer problem in which each compactified one-dimensional moduli space of unparametrized strips is a compact 1-manifold, with boundary precisely the pairs of rigid strips broken at an intermediate generator. Over $\mathbb F_2$, deduce $m_1^2=0$. Explain what analytic theorems are hidden in these assumptions, and why Maslov-two disk bubbling would require separate treatment.}{Count boundary points modulo two. Identify compactness, gluing and transversality as distinct ingredients.}
+
+\problem{5.09}{Action filtration and finite truncations}{Core}{Work over $\mathbb F_2$ with a finite set of generators $x_i$ and real action values $A_i$. Suppose the chain differential decreases action strictly. Prove that the span of generators with action at most $a$ is a subcomplex for every $a$. Construct the inclusion maps and describe how a long exact sequence for a pair of filtration levels gives information about births and deaths of homology.}{Use the short exact sequence of subcomplex, full complex, and quotient. Distinguish filtration from grading.}
+
+\problem{5.10}{Polygon moduli and associativity}{Core}{Draw the two boundary types of the compactified moduli space of disks with four cyclically ordered boundary marked points. Label the sides by $L_0,L_1,L_2,L_3$. Interpret the two types as the two compositions of $m_2$. In an uncurved $A_\infty$ category over $\mathbb F_2$ with $m_1=0$ on chosen inputs, write the relation showing their difference is an $m_1$ boundary involving $m_3$.}{Think of the associahedron with four marked points as an interval. In characteristic two there are no sign choices.}
+
+\problem{5.11}{A small curved example}{Challenge}{Suppose the geometric data yield a curved $A_\infty$ algebra over $\mathbb F_2$, with $m_0$ a curvature element and an underlying two-input operation $m_2$. State the arity-one curved $A_\infty$ identity. Explain why one cannot claim $m_1^2=0$ before controlling $m_0$. In the special case where $m_0$ is a scalar multiple of a strict unit, check the two curvature terms cancel.}{Use $m_1(m_1(x))+m_2(m_0,x)+m_2(x,m_0)=0$; compare with the uncurved case.}
+
+\problem{5.12}{Novikov weights and convergence}{Challenge}{Define the universal Novikov ring over a field $k$ to consist of sums $\sum_i a_iT^{\lambda_i}$ with $\lambda_i\ge0$ and only finitely many nonzero terms below any given real bound. Prove Cauchy multiplication is well defined, and that the least exponent of the product of two nonzero sums is the sum of least exponents. Explain why assigning weight $T^{\int u^*\omega}$ to a polygon is useful when infinitely many homotopy classes are possible.}{Use local finiteness of exponent sets and nonnegative exponents. The ring property does not on its own establish finiteness of counts below an energy cutoff.}
+
+\problem{5.13}{Orientation conventions and integral coefficients}{Challenge}{Compare the mod-two proof of $m_1^2=0$ with a signed count of the oriented boundary of a compact 1-manifold. Write a short note on why coherent orientations are needed for integer or characteristic-zero coefficients. Locate the role of suitable relative spin data in a standard Floer reference; do not attempt to prove its orientability theorem.}{Each oriented compact interval has one positive and one negative endpoint. Distinguish this elementary fact from orientation of moduli spaces.}
+
+\clearpage
+
+\section*{Stage 6. Homological mirror symmetry in dimension one}
+
+\addcontentsline{toc}{section}{Stage 6. Homological mirror symmetry in dimension one}
+
+\markboth{Elliptic-curve HMS}{}
+
+{\small\sffamily\color{muted}13 exercises \quad\textbullet\quad 3-4 weeks in the roadmap}\par
+
+See the full correspondence in the elliptic curve, where complex and symplectic geometry can both be made explicit.\par\vspace{5pt}{\color{teal}\hrule height 0.8pt}\vspace{8pt}
+
+\problem{6.01}{Elliptic Riemann-Roch}{Core}{Let $E$ be a smooth complex elliptic curve and $L$ a line bundle of degree $d$. Use Riemann-Roch, $K_E\cong\mathcal O_E$, and the absence of nonzero sections of a negative-degree line bundle to compute $h^0(L),h^1(L)$ when $d\ne0$. Handle the cases of a trivial and nontrivial degree-zero line bundle.}{A nonzero section of degree zero has an effective divisor of degree zero, so it is nowhere zero.}
+
+\problem{6.02}{Intersection versus Euler pairing}{Core}{Let $v_i=(r_i,d_i)\in\mathbb Z^2$ be primitive and let $F_i$ be vector bundles on a complex elliptic curve of rank $r_i>0$ and degree $d_i$. Derive $\chi(F_0,F_1)=r_0d_1-r_1d_0$ using Riemann-Roch. Compare this with the oriented intersection number of two circles of slopes $v_0,v_1$ on a symplectic torus. Why does equality of Euler pairings not establish matching of graded morphism spaces?}{Compute rank and degree of $F_0^*\otimes F_1$; use the determinant formula for intersections.}
+
+\problem{6.03}{Line bundles and slope differences}{Core}{On $E$, choose line bundles $L,M$ of degrees $2,5$. Compute $\operatorname{Ext}^i(L,M)$ and $\operatorname{Ext}^i(M,L)$ for all $i$. For the corresponding slope vectors $(1,2)$ and $(1,5)$, count the geometric intersections. Explain why the degree in which morphisms occur matters for HMS.}{Use $\operatorname{Ext}^i(L,M)=H^i(E,L^{-1}\otimes M)$ and the preceding exercise.}
+
+\problem{6.04}{The skyscraper as a test object}{Core}{Use the short exact sequence associated to a point $p\in E$ to compute $\operatorname{Ext}^*(\mathcal O_p,\mathcal O_p)$ and $\operatorname{Ext}^*(\mathcal O_E,\mathcal O_p)$. Interpret the Euler pairings geometrically on the torus under the slope convention where $\mathcal O_p$ has vector $(0,1)$.}{$0\to\mathcal O_E(-p)\to\mathcal O_E\to\mathcal O_p\to0$; the induced differential at $p$ vanishes when the local equation is evaluated there.}
+
+\problem{6.05}{Same slope, different positions}{Core}{Let $L,M\in\operatorname{Pic}^0(E)$ be distinct. Compute $\operatorname{Ext}^*(L,M)$. On the symplectic side choose two disjoint horizontal circles with rank-one local systems. Compare the two situations. Then choose the same circle with different unitary local systems and compare using stage 5.}{Use the degree-zero case of Riemann-Roch plus Serre duality. On the A-side separate position from holonomy.}
+
+\problem{6.06}{The normalized Poincaré bundle}{Core}{Let $\widehat E=\operatorname{Pic}^0(E)$, and assume existence of a normalized Poincaré line bundle $\mathcal P$ on $E\times\widehat E$. Define a Fourier-Mukai functor $\Phi_{\mathcal P}:D^b(E)\to D^b(\widehat E)$. Compute its image of $\mathcal O_p$ by restricting the kernel to $\{p\}\times\widehat E$. Explain why the output is a degree-zero line bundle, and why the normalization matters.}{Pushforward along the projection restricted to the graph of a point is the identity on $\widehat E$.}
+
+\problem{6.07}{A kernel supported on a graph}{Core}{Let $f:E\to E$ be an automorphism. With the convention that a kernel on $E\times E$ acts by $Rp_{2*}(Lp_1^*(-)\otimes^L K)$, identify the functor induced by $K=\mathcal O_{\Gamma_f}$. Compare with the diagonal kernel and with $f^*$.}{On the graph, $p_1$ is the identity and $p_2=f$. For an automorphism $f_*\cong(f^{-1})^*$.}
+
+\clearpage
+
+\problem{6.08}{Rank and degree under a transform}{Core}{On the cohomology of an elliptic curve, represent a numerical class by $(r,d)$. Suppose a normalized Fourier-Mukai transform acts by $(r,d)\mapsto(d,-r)$. Verify it preserves the Euler pairing. Compare this map to the inverse of a quarter-turn in the slope lattice and show its square is $-I$. Why does this computation alone not identify the square of the categorical functor?}{An integer $2\times2$ matrix of determinant one preserves the alternating form. Shifts and pullbacks can have the same numerical effect.}
+
+\problem{6.09}{Theta functions by their functional equation}{Core}{Let $\tau\in\mathbb H$ and $\theta(z;\tau)=\sum_{n\in\mathbb Z}\exp(\pi i n^2\tau+2\pi i n z)$. Prove normal convergence on compact subsets of $\mathbb C\times\mathbb H$ and verify the transformation laws under $z\mapsto z+1,z+\tau$. Explain how these multipliers define a section of a line bundle on $\mathbb C/(\mathbb Z+\tau\mathbb Z)$.}{On a compact set, the Gaussian decay in $n^2$ dominates the linear growth in $n$; shift the summation index for the second period.}
+
+\problem{6.10}{Triangle counts and theta series}{Core}{Read the explicit torus example in Polishchuk-Zaslow. Choose a composition of two morphisms for which the text gives the polygon sum. Draw lifts of the three Lagrangian lines in $\mathbb R^2$, explain which triangles project to admissible polygons, and track their area/holonomy weights. Compare the resulting expression with the corresponding theta-function multiplication formula, stating the coefficient and mirror-parameter conventions of the chosen example.}{Use the primary paper's specific conventions, not a guessed universal coefficient formula. The geometric multiplicities and holonomies matter.}
+
+\problem{6.11}{A short exact sequence on the B-side}{Core}{Fix $p\in E$ and a line bundle $L$ with degree $d>1$. Consider $0\to L(-p)\to L\to L|_p\to0$. Compute the induced sequence on cohomology and prove the evaluation map at $p$ is onto. Describe its associated triangle and propose a geometric interpretation in terms of a mapping cone on the A-side (as a question, not a proof of correspondence).}{$H^1(E,L(-p))=0$ since $d-1>0$.}
+
+\problem{6.12}{Generators versus objects}{Challenge}{Compare the additive subcategory generated by line bundles on $E$ with the triangulated subcategory obtained by allowing shifts, direct sums, and cones. Using the sequence for a point, exhibit a skyscraper as a cone of a morphism between line bundles. Explain why a comparison restricted to line bundles and their numerical classes would miss essential objects and morphisms.}{In a distinguished triangle $\mathcal O(-p)\to\mathcal O\to\mathcal O_p\to\mathcal O(-p)[1]$, the third term is the cone.}
+
+\problem{6.13}{An HMS statement with hypotheses}{Challenge}{Write a precise one-page comparison of two versions of HMS for an elliptic curve as used in the roadmap readings. State the A-side coefficient field and brane enhancements, the closure operations, the B-side field and derived category, and the claimed form of equivalence. Identify which checks in this chapter concern only fully faithful behavior on selected objects and what remains to prove generation.}{Do not conflate a correspondence of individual branes with an equivalence of completed categories. Use the chosen references for actual hypotheses.}
+
+\clearpage
+
+\section*{Stage 7. SYZ: geometric mirror construction and degeneration}
+
+\addcontentsline{toc}{section}{Stage 7. SYZ: geometric mirror construction and degeneration}
+
+\markboth{SYZ and degeneration}{}
+
+{\small\sffamily\color{muted}13 exercises \quad\textbullet\quad 3-4 weeks in the roadmap}\par
+
+Return to your differential-geometric interests by connecting special Lagrangian fibrations, metric collapse and mirror construction.\par\vspace{5pt}{\color{teal}\hrule height 0.8pt}\vspace{8pt}
+
+\problem{7.01}{Flat special Lagrangians and phase}{Core}{In $\mathbb C^n$ with $\omega=\sum_j dx_j\wedge dy_j$, $\Omega=dz_1\wedge\cdots\wedge dz_n$, let $L$ be the oriented graph $y=Ax$ for a real symmetric matrix $A$. Show $L$ is Lagrangian and calculate the restriction of $\Omega$. Prove its constant phase is $\arg\det(I+iA)=\sum_j\arctan\lambda_j$ modulo $2\pi$ using the eigenvalues of $A$.}{Pull back each $dz_j$ to the graph; diagonalize the symmetric matrix by an orthogonal transformation.}
+
+\problem{7.02}{The special Lagrangian equation for graphs}{Core}{Let $u$ be smooth on an open set in $\mathbb R^n$, and $L=\operatorname{graph}(du)\subset T^*\mathbb R^n\cong\mathbb C^n$. Use the preceding exercise pointwise to derive the special Lagrangian equation $\sum_j\arctan\lambda_j(D^2u)=\vartheta$ for a chosen continuous lift of the phase. Linearize at $u=0$ and identify the resulting PDE. Explain the role of choosing a phase branch.}{$\arctan t=t+O(t^3)$ near zero; the first variation is $\Delta u$.}
+
+\problem{7.03}{Calibration inequality from linear algebra}{Core}{Let $v_1,\ldots,v_n$ be an oriented orthonormal real frame in $\mathbb C^n$ with its Euclidean metric. Use Hadamard's determinant inequality to prove $|\Omega(v_1,\ldots,v_n)|\le1$. On an oriented Lagrangian plane, show equality holds. Deduce $\operatorname{Re}(e^{-i\vartheta}\Omega)$ calibrates a special Lagrangian of phase $\vartheta$ in the flat setting, and give the homological area-minimizing consequence for compact cycles.}{Equality in the complex determinant inequality occurs when the frame is complex orthonormal, which for a real orthonormal frame means pairwise symplectic orthogonality.}
+
+\problem{7.04}{The dual torus and rank-one holonomy}{Core}{For $T=\mathbb R^n/\Lambda$, identify $\operatorname{Hom}(\Lambda,U(1))$ with $\Lambda^*\otimes\mathbb R/\Lambda^*$ by using $e^{2\pi i t}$. Show that dualizing twice recovers $T$ canonically. For a trivial torus fibration $B\times T\to B$, construct the trivial dual fibration, including its distinguished zero section.}{The difference between two real-linear lifts of a character lies in the integral dual lattice.}
+
+\problem{7.05}{Monodromy and the inverse transpose}{Core}{An integral affine base has a local monodromy matrix $M=\left(\begin{smallmatrix}1&k\\0&1\end{smallmatrix}\right)$ on a rank-two lattice, for $k\in\mathbb Z$. Determine the induced monodromy on the dual lattice. Test the result against invariance of the pairing $\langle\alpha,v\rangle$. Compute the invariant sublattices when $k\ne0$.}{If $v\mapsto Mv$, then $\alpha\mapsto(M^{-1})^T\alpha$ for column-vector covectors.}
+
+\problem{7.06}{Transition functions of the semi-flat complex structure}{Core}{Suppose $x'=Ax+b$ with $A\in GL(n,\mathbb Z)$ is an integral affine coordinate change, and the torus coordinates $y$ on the tangent-lattice torus transform by $y'=Ay$. On $TB/\Lambda$ use local coordinates $z=x+iy$. Prove the transition functions are holomorphic and descend through the lattice. Explain why the cotangent-lattice torus transforms by $A^{-T}$ instead.}{Then $z'=Az+b$; the cotangent law follows by duality.}
+
+\problem{7.07}{Action-angle coordinates and a dual symplectic form}{Core}{On a contractible coordinate patch $U\subset\mathbb R^n$, let $X=U\times(\mathbb R^n/\mathbb Z^n)$ have coordinates $(x,p)$ on the local cotangent torus. Put $\omega=\sum_i dx_i\wedge dp_i$. Show that each fiber and the zero section are Lagrangian. Verify invariance under $x'=Ax+b$, $p'=A^{-T}p$.}{Expand the wedge pairing; the matrix coefficients cancel. The zero section has $dp_i=0$.}
+
+\problem{7.08}{A Hessian metric and Legendre duality}{Core}{Let $u$ be a smooth strictly convex function on a convex open set with positive definite Hessian $g=D^2u$. Define $x^*=Du(x)$ and the Legendre dual $u^*(x^*)=x\cdot x^*-u(x)$. Prove $D^2u^*(x^*)=g(x)^{-1}$ and $\det D^2u^*=(\det D^2u)^{-1}$. Explain why a constant real Monge-Ampère equation is preserved up to reciprocal constant.}{Differentiate $u^*$, use $du=x^*\cdot dx$, and invert the Jacobian matrix $Dx^*$.}
+
+\problem{7.09}{A flat family undergoing collapse}{Core}{Consider $X_t=(\mathbb R^n/\mathbb Z^n)_x\times(\mathbb R^n/\mathbb Z^n)_y$ with $g_t=\sum_i dx_i^2+t^2dy_i^2$, $t>0$. Give a Gromov-Hausdorff estimate for the distance to the flat $x$-torus as $t\to0$. Compute the volumes of the fibers and the total space. Explain why this regular example models metric collapse but says nothing about singular fibers.}{The projection is 1-Lipschitz and a section is isometric. Bound distortion by the maximal fiber diameter $t\sqrt n/2$ using paths.}
+
+\problem{7.10}{Infinitesimal special Lagrangian deformations}{Core}{Let $L$ be compact special Lagrangian in a Calabi-Yau manifold. Use $\omega$ to associate a one-form $\alpha=\iota_V\omega|_L$ to a normal variation $V$. By Cartan's formula, prove that preserving the Lagrangian condition infinitesimally gives $d\alpha=0$. Consult McLean's theorem for the second (phase) linearization and deduce that the tangent space to the local moduli space is identified with harmonic one-forms. State the extra integrability assertion precisely.}{The second linearization gives $d^*\alpha=0$ up to a convention-dependent sign. The smoothness of moduli is McLean's theorem, not just linear algebra.}
+
+\problem{7.11}{Toy wall-crossing automorphisms}{Challenge}{Work in $\mathbb C[x^{\pm1},y^{\pm1},(1+x)^{-1},(1+y)^{-1}]$ or its appropriate localizations. Consider birational maps $A:(x,y)\mapsto(x,y(1+x))$ and $B:(x,y)\mapsto(x(1+y),y)$. Compute $A\circ B$ and $B\circ A$. Show they differ in general. Interpret this as an algebraic toy model of why commuting naive gluing maps cannot be assumed around intersecting walls; do not infer a genuine geometric scattering diagram from the example.}{Apply the coordinate substitutions in order. The point is the failure of consistency, not a particular corrected diagram.}
+
+\problem{7.12}{A singular fiber comparison}{Challenge}{Choose a nodal elliptic degeneration and its local unipotent monodromy from a standard SYZ or elliptic surface reference. Draw the vanishing cycle, compute the induced dual monodromy, and explain why the smooth torus-local-system model does not itself construct a smooth compactification over the singular point. Distinguish monodromy data, analytic extension, and instanton corrections.}{Use the Picard-Lefschetz action on first homology and stage 7's inverse-transpose convention.}
+
+\problem{7.13}{Reading Gross-Wilson responsibly}{Challenge}{Read the statement of the Gross-Wilson large complex structure limit theorem for elliptically fibered K3 surfaces. Extract the precise family, metric normalization, limiting space and assumptions on singular fibers from the paper. Contrast the theorem with the general SYZ proposal for Calabi-Yau threefolds and list two arguments that cannot simply be transferred to higher dimensions.}{Identify where the K3 elliptic fibration and hyperkähler structure enter. Read the statement before any secondary summary.}
+
+\clearpage
+
+\section*{Stage 8. Research directions: toric mirrors, flops and beyond}
+
+\addcontentsline{toc}{section}{Stage 8. Research directions: toric mirrors, flops and beyond}
+
+\markboth{Research directions}{}
+
+{\small\sffamily\color{muted}13 exercises \quad\textbullet\quad 3+ weeks in the roadmap}\par
+
+Choose a coherent direction for research-level browsing after understanding the main models.\par\vspace{5pt}{\color{teal}\hrule height 0.8pt}\vspace{8pt}
+
+\problem{8.01}{Polar of the diamond}{Core}{In $N=\mathbb Z^2$, let $\Delta=\operatorname{conv}\{(1,0),(0,1),(-1,0),(0,-1)\}$. Use the polar convention $\Delta^*=\{m:\langle m,n\rangle\ge-1\ \forall n\in\Delta\}$ in the dual lattice. Compute its vertices and show both polytopes are lattice polytopes with the origin strictly inside. Verify $(\Delta^*)^*=\Delta$.}{Its defining inequalities are $|m_1|\le1$, $|m_2|\le1$.}
+
+\problem{8.02}{Reflexive triangle and lattice counts}{Core}{For $\Delta=\operatorname{conv}\{(1,0),(0,1),(-1,-1)\}$ compute the polar vertices directly. Count boundary and interior lattice points for $\Delta$ and its polar by calculating the lattice lengths of the edges and using Pick's theorem. Check reflexivity without relying on a classification of reflexive polygons.}{The polar inequalities are $m_1\ge-1$, $m_2\ge-1$, $m_1+m_2\le1$. Edge lattice length is the gcd of coordinate differences.}
+
+\problem{8.03}{The anticanonical linear system of a toric surface}{Core}{Use the complete fan of $\mathbb P^2$ with primitive rays $(1,0),(0,1),(-1,-1)$. For the anticanonical divisor, derive the inequalities on lattice exponents of its torus characters. Enumerate the resulting lattice points and compare their number with $h^0(\mathbb P^2,\mathcal O(3))$. Explain the relation between polytope duality and choosing an anticanonical hypersurface.}{Shift $m_1,m_2$ by $1$; count nonnegative pairs with sum at most $3$.}
+
+\problem{8.04}{The Landau-Ginzburg mirror of the projective line}{Core}{For $q\in\mathbb C^*$ and $W(z)=z+q/z$ on $\mathbb C^*$, compute the critical points and verify they are nondegenerate. Compute the logarithmic Jacobian ring $\mathbb C[z^{\pm1}]/(z\partial_z W)$, and identify it with $\mathbb C[H]/(H^2-q)$. Why is the algebra isomorphism weaker than a full mirror equivalence?}{The critical equation is $z-q/z=0$; compare generators and relations.}
+
+\problem{8.05}{A two-dimensional Landau-Ginzburg mirror}{Core}{For $q\ne0$, let $W(x,y)=x+y+q/(xy)$ on $(\mathbb C^*)^2$. Compute the logarithmic critical equations and the critical values. Show its Jacobian ring is isomorphic to $\mathbb C[H]/(H^3-q)$. Compute the logarithmic Hessian at a critical point to verify nondegeneracy.}{The equations force $x=y$ and $x^3=q$; the Hessian in logarithmic coordinates is $x\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ there.}
+
+\problem{8.06}{Newton polytopes and the Laurent period}{Core}{With $f(x,y)=x+y+1/(xy)$, define $\pi(t)=\sum_{n\ge0}\operatorname{CT}(f^n)t^n$ where $\operatorname{CT}$ denotes constant term. Compute the coefficients explicitly and show only multiples of three contribute. Express $\pi$ as a hypergeometric series and derive a recurrence for successive nonzero coefficients. Relate this to the idea of a period of a Laurent polynomial.}{In the multinomial expansion, zero exponents require equal numbers of all three monomials.}
+
+\problem{8.07}{Total space of a bundle and canonical class}{Core}{Let $V$ be a holomorphic vector bundle on a complex manifold $B$ and $\pi:\operatorname{Tot}(V)\to B$. Use the tangent exact sequence to derive $K_{\operatorname{Tot}(V)}\cong\pi^*(K_B\otimes(\det V)^{-1})$. Apply it to $V=\mathcal O_{\mathbb P^1}(-1)\oplus\mathcal O_{\mathbb P^1}(-1)$ and explain why this local Calabi-Yau threefold is useful in flop geometry.}{The vertical tangent bundle is $\pi^*V$; take determinants of the tangent sequence and invert.}
+
+\problem{8.08}{The ordinary double point and its small resolutions}{Core}{Let $Y=\{xy-zw=0\}\subset\mathbb C^4$. Write the equation as the rank-at-most-one condition on a $2\times2$ matrix. Define incidence varieties parametrizing a kernel line and an image line respectively. Show each maps isomorphically to $Y\setminus\{0\}$, has fiber $\mathbb P^1$ over the origin, and is isomorphic to the total space of $\mathcal O(-1)\oplus\mathcal O(-1)$ over $\mathbb P^1$ (use appropriate identifications of the base). Explain why the exceptional locus has codimension two.}{Fixing an image line makes both columns vectors of that line; for the kernel line use the quotient of the two-dimensional domain by it, whose dual has degree $-1$.}
+
+\problem{8.09}{A common blow-up}{Core}{In the local flop model of the preceding exercise, blow up the zero section in $\operatorname{Tot}(\mathcal O(-1)\oplus\mathcal O(-1))$. Identify the exceptional divisor as $\mathbb P(\mathcal O(-1)\oplus\mathcal O(-1))\cong\mathbb P^1\times\mathbb P^1$. Draw the two rulings and explain which contracts under the original blow-down. Use a reference to verify that the other ruling contracts to the flopped model.}{The projectivization is unchanged by tensoring the rank-two bundle by a line bundle. The common resolution does not by itself establish derived equivalence.}
+
+\problem{8.10}{A numerical shadow of a flop equivalence}{Core}{Read the statement of Bridgeland's theorem on flops and derived categories. Identify the exact hypotheses on the birational morphisms and the claimed equivalence. Explain why a numerical $K$-group isomorphism preserving the Euler pairing is necessary for such an equivalence but not sufficient. Give an elementary example elsewhere in the roadmap where equal Euler characteristics fail to determine graded Ext groups.}{An exact equivalence preserves Hom spaces in every shift, not only their alternating sum.}
+
+\problem{8.11}{Batyrev's construction from a reflexive pair}{Challenge}{Choose a reflexive polytope of dimension four, for example the simplex associated with $\mathbb P^4$. State the two toric anticanonical hypersurface constructions associated to the polytope and its polar. Read Batyrev's Hodge-number formulas and identify the contributions of lattice points of faces and dual faces. For the quintic example, verify at least one Hodge number against stage 1, making explicit what resolutions or genericity hypotheses are required.}{Do not compute Hodge numbers of an arbitrary singular hypersurface by naive point counts. Use the precise theorem and its hypotheses.}
+
+\problem{8.12}{Two meanings of a mirror theorem}{Challenge}{Choose one genus-zero toric mirror theorem and one HMS theorem from the roadmap. Make a two-column comparison of their target objects, input varieties, coefficient/deformation parameters and exact conclusions. Explain why equality of an I-function and a J-function does not formally imply an equivalence of Fukaya and coherent-sheaf categories.}{State the claims at the right level: generating functions or differential equations versus categories and their higher compositions.}
+
+\problem{8.13}{Research synthesis}{Challenge}{Pick one paper on SYZ, toric mirror symmetry, or HMS for Calabi-Yau hypersurfaces. Write a two-page mathematical précis containing the main theorem, exact hypotheses, one worked example, the proof architecture, two lemmas you can verify independently, and a clearly stated remaining question. Identify which parts use physical motivation and which are proved mathematical statements.}{A good précis should make the distinction between conjectural input, established theorem, and example visible.}
+
+\end{document}

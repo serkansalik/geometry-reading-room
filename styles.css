@@ -29,3 +29,32 @@
 @media(max-width:740px){.topic-title{padding:15px 16px}.topic-heading h2{font-size:21px}.topic-body{padding:2px 13px 16px}.topic-card-grid{grid-template-columns:1fr}.reading-section-title{font-size:19px}.reading-section-count{font-size:12px}.side-topics button{padding:8px 12px}}
 
 .catalog{scroll-margin-top:65px}.section-jumps{display:flex;gap:8px;flex-wrap:wrap;padding:7px 0 0}.section-jump{background:var(--surface);color:var(--accent-dark);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:12px;font-weight:650}.section-jump:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+/* Mirror-symmetry companion tracks and exercise collection */
+.road-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 20px;padding:0}
+.road-tabs button{padding:11px 15px 12px;color:var(--muted);background:transparent;border-bottom:3px solid transparent;font-size:14px;font-weight:650;border-radius:8px 8px 0 0}
+.road-tabs button:hover{background:var(--accent-soft);color:var(--accent-dark)}
+.road-tabs button.active{color:var(--accent-dark);border-bottom-color:var(--accent);background:var(--accent-soft)}
+#math-hero-actions .hero-actions{display:flex;align-items:center;margin-top:18px;gap:14px}
+#workbook-summary{margin:0;font-size:13px}
+.phase{scroll-margin-top:80px}
+.exercise-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.exercise-heading .muted{font-size:12px}
+.exercise-preview{display:grid;gap:0}
+.exercise-item{padding:11px 0;border-bottom:1px solid var(--line)}
+.exercise-item:last-child{border-bottom:0}
+.exercise-title{color:var(--text);font-weight:650;font-size:14px;margin-bottom:4px;line-height:1.4}
+.workbook-callout{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;margin:12px 0 8px;background:var(--accent-soft);border:1px solid var(--line);border-radius:9px}
+.workbook-callout strong{display:block;color:var(--accent-dark);font-size:14px}
+.workbook-callout p{font-size:12px;margin-top:4px}
+.workbook-link{white-space:nowrap;font-size:13px;flex-shrink:0}
+.track-links{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 13px}
+.rigor-note{margin:18px 0 4px;padding:12px 15px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 7px 7px 0}
+.rigor-note strong{font-size:13px;color:var(--accent-dark);display:block;margin-bottom:4px}
+.rigor-note p{line-height:1.55}
+.map-item{border-top:1px solid var(--line);margin-top:11px;padding-top:11px}
+.map-link{text-align:left;padding:0;background:transparent;color:var(--accent-dark);font-weight:650;font-size:13px;line-height:1.4}
+.map-link:hover{text-decoration:underline}
+#physics-anchor .reading-item{border:0;padding-top:0;padding-bottom:0}
+#physics-anchor .reading-item small{font-size:12px}
+@media(max-width:740px){.road-tabs{gap:0}.road-tabs button{padding:10px 9px;font-size:12px}.workbook-callout{align-items:flex-start;flex-direction:column}.workbook-link{width:100%;text-align:center}.phase{scroll-margin-top:72px}}

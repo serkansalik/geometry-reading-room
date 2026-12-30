@@ -1,9 +1,10 @@
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const papers=window.PAPERS, plan=window.MIRROR_PLAN;
+const papers=window.PAPERS, plan=window.MIRROR_PLAN, physics=window.PHYSICS_TRACK;
 const key="geometry-reading-room-v1";
-let savedData={bookmarks:{},statuses:{},phases:{},theme:"light"};
+let savedData={bookmarks:{},statuses:{},phases:{},physics:{},theme:"light"};
 try{const previous=JSON.parse(localStorage.getItem(key)||"null");if(previous&&typeof previous==="object")savedData={...savedData,...previous}}catch{}
+if(!savedData.physics||typeof savedData.physics!=="object")savedData.physics={};
 function persist(){try{localStorage.setItem(key,JSON.stringify(savedData));}catch{}}
 const fields={topic:$("#topic-filter"),type:$("#type-filter"),level:$("#level-filter"),status:$("#status-filter"),sort:$("#sort"),search:$("#search")};
 const topics=[...new Set(papers.map(p=>p.topic))];
@@ -31,6 +32,9 @@ function updateCounts(){
  const complete=plan.phases.filter((p,i)=>savedData.phases[i]).length;
  $("#road-completion").textContent=complete+" of "+plan.phases.length+" stages complete";
  $("#road-progress").style.width=(complete*100/plan.phases.length)+"%";
+ const physicsComplete=physics.modules.filter(m=>savedData.physics[m.id]).length;
+ $("#physics-completion").textContent=physicsComplete+" of "+physics.modules.length+" modules complete";
+ $("#physics-progress").style.width=(physicsComplete*100/physics.modules.length)+"%";
 }
 function bookmarkIcon(){const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 16 20");const path=document.createElementNS(NS,"path");path.setAttribute("d","M3 2h10v16l-5-4-5 4z");svg.append(path);return svg}
 function toggleBookmark(p){savedData.bookmarks[p.id]=!bookmarked(p);persist();updateCounts();render();toast(bookmarked(p)?"Added to your reading list":"Removed from reading list")}
@@ -86,15 +90,20 @@ function render(){
   block.addEventListener("toggle",()=>{if(block.open)openTopics.add(t);else openTopics.delete(t)});
  }
  $("#empty").hidden=!!a.length;$("#more").hidden=true;
- $$("#side-topics button").forEach(b=>b.classList.toggle("active",state.view!=="roadmap"&&fields.topic.value===b.dataset.topic))
+ $$("#side-topics button").forEach(b=>b.classList.toggle("active",!["roadmap","physics"].includes(state.view)&&fields.topic.value===b.dataset.topic))
 }
 function resetFilters(){for(const [k,v] of Object.entries(fields))v.value=k==="sort"?"curated":"";state.limit=24;render()}
 function setView(view,reset=true){
- if(!["library","saved","roadmap"].includes(view))view="library";
- state.view=view;document.title=(view==="roadmap"?"Mirror symmetry":view==="saved"?"Reading list":"Library")+" · Geometry Reading Room";
- $("#library-view").hidden=view==="roadmap";$("#roadmap-view").hidden=view!=="roadmap";
- $("#breadcrumb").textContent={library:"Library",saved:"Reading list",roadmap:"Mirror symmetry"}[view];
- $$(".navigation button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+ if(!["library","saved","roadmap","physics"].includes(view))view="library";
+ const road=view==="roadmap"||view==="physics";
+ state.view=view;document.title=(view==="physics"?"Physics for mathematicians":view==="roadmap"?"Mirror symmetry":view==="saved"?"Reading list":"Library")+" · Geometry Reading Room";
+ $("#library-view").hidden=road;$("#roadmap-view").hidden=!road;
+ $("#math-roadmap").hidden=view!=="roadmap";$("#physics-roadmap").hidden=view!=="physics";
+ $("#math-hero-actions").hidden=view!=="roadmap";$("#physics-hero-actions").hidden=view!=="physics";
+ $("#road-intro").textContent=view==="physics"?physics.intro:plan.intro;
+ $("#breadcrumb").textContent={library:"Library",saved:"Reading list",roadmap:"Mirror symmetry",physics:"Mirror symmetry / Physics"}[view];
+ $$(".navigation button").forEach(b=>b.classList.toggle("active",b.dataset.view===(road?"roadmap":view)));
+ $$(".road-tabs button").forEach(b=>{b.classList.toggle("active",b.dataset.view===view);if(b.dataset.view===view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  $("#library-title").replaceChildren(...(view==="saved"?[document.createTextNode("Your reading list"),el("span","title-period",".")]:[document.createTextNode("The Geometry"),el("br"),document.createTextNode("Reading Room"),el("span","title-period",".")]));
  $("#library-kicker").textContent=view==="saved"?"YOUR BOOKMARKED PAPERS":"A PERSONAL RESEARCH COLLECTION";
  $("#library-desc").textContent=view==="saved"?"Build a personal reading queue across topics. Bookmark any reading to return to it here.":"Explore the theorem arsenal through standard textbooks and expositions, landmark original papers, and further research. Open a topic to see both reading sections.";
@@ -119,32 +128,59 @@ $("#surprise").addEventListener("click",()=>{
 });
 function h4(t){return el("h4","",t)}
 function list(items){const u=el("ul");items.forEach(t=>u.append(el("li","",t)));return u}
-$("#road-intro").textContent=plan.intro;$("#assumptions").append(el("h3","","Starting point"),list(plan.assumptions));
+$("#road-intro").textContent=plan.intro;
+$("#workbook-summary").textContent=plan.phases.reduce((n,p)=>n+(p.exerciseCount||0),0)+" exercises · "+plan.phases.length+" stages · hints included";$("#assumptions").append(el("h3","","Starting point"),list(plan.assumptions));
 $("#diagnostics").append(el("h3","","Prerequisite check"));
 for(const d of plan.diagnostics)$("#diagnostics").append(h4(d.question),el("p","",d.ifNo));
 $("#routes").append(el("h3","","Research directions"));
 for(const r of plan.routes)$("#routes").append(h4(r.title),el("p","",r.text));
 $("#capstone").append(el("h3","","Capstone: synthesize both sides"),list(plan.capstone));
 plan.phases.forEach((p,i)=>{
- const d=el("details","phase");d.open=i===0;
- const s=el("summary");const tx=el("div");tx.append(el("h3","",p.title),el("div","phase-duration",p.duration+" · "+p.readings.length+" readings"));const n=el("span","phase-num",savedData.phases[i]?"✓":i+1);s.append(n,tx,el("span","phase-chevron","›"));d.append(s);
+ const d=el("details","phase");d.id="math-stage-"+(i+1);d.open=i===0;
+ const s=el("summary");const tx=el("div");tx.append(el("h3","",p.title),el("div","phase-duration",p.duration+" · "+p.readings.length+" readings · "+p.exerciseCount+" exercises"));const n=el("span","phase-num",savedData.phases[i]?"✓":i+1);s.append(n,tx,el("span","phase-chevron","›"));d.append(s);
  const c=el("div","phase-content");c.append(h4("Goal"),el("p","",p.goal),h4("Topics"),list(p.topics),h4("Readings"));
  for(const r of p.readings){const item=el("div","reading-item");item.append(link(r.title,r.url));item.append(el("small","",r.authors));item.append(el("p","",r.assignment));c.append(item)}
- c.append(h4("Exercises"),list(p.exercises),h4("Checkpoint"),el("p","",p.checkpoint));
+ const exHead=el("div","exercise-heading");exHead.append(h4("Selected exercises"),el("span","muted",p.featuredExercises.length+" of "+p.exerciseCount));c.append(exHead);
+ const selected=el("div","exercise-preview");
+ for(const x of p.featuredExercises){const ex=el("article","exercise-item");ex.append(el("div","exercise-title",x.id+" · "+x.title),el("p","",x.prompt));selected.append(ex)}c.append(selected);
+ const wb=el("div","workbook-callout");const copy=el("div");copy.append(el("strong","","Full exercise collection"),el("p","",p.exerciseCount+" problems for this stage, with hints and optional challenges."));wb.append(copy,link("Open stage "+(i+1)+" (PDF)",p.workbookUrl,"secondary workbook-link"));c.append(wb);
+ const companion=physics.prerequisiteMap.find(x=>x.stage===i+1);
+ if(companion){c.append(h4("Physics connections"),el("p","",companion.guidance));const chips=el("div","track-links");for(const n of companion.physicsModules)chips.append(button("Module "+n,"section-jump",()=>openPhysicsModule(n)));c.append(chips)}
+ c.append(h4("Checkpoint"),el("p","",p.checkpoint));
  const lbl=el("label","phase-check");const cb=el("input");cb.type="checkbox";cb.checked=!!savedData.phases[i];lbl.append(cb,document.createTextNode("Mark this stage complete"));cb.addEventListener("change",()=>{savedData.phases[i]=cb.checked;n.textContent=cb.checked?"✓":i+1;persist();updateCounts()});c.append(lbl);d.append(c);$("#phases").append(d)
+});
+function openMathStage(n){setView("roadmap");const item=$("#math-stage-"+n);if(item){item.open=true;item.scrollIntoView({behavior:"smooth",block:"start"})}}
+function openPhysicsModule(n){setView("physics");const item=$("#physics-module-"+n);if(item){item.open=true;item.scrollIntoView({behavior:"smooth",block:"start"})}}
+function readingItem(r){const item=el("div","reading-item");item.append(link(r.title,r.url),el("small","",r.authors),el("p","",r.assignment));return item}
+$("#physics-start").append(el("h3","","Starting point"),list(physics.assumptions));
+$("#physics-anchor").append(el("h3","","Main textbook"),readingItem(physics.anchor));
+$("#physics-fast").append(el("h3","","Shorter route"),el("p","",physics.fastTrack));
+$("#physics-map").append(el("h3","","Connections to the math roadmap"));
+for(const m of physics.prerequisiteMap){const row=el("div","map-item");row.append(button("Stage "+m.stage+" · "+m.title,"map-link",()=>openMathStage(m.stage)),el("p","",m.guidance));const links=el("div","track-links");for(const n of m.physicsModules)links.append(button("Module "+n,"section-jump",()=>openPhysicsModule(n)));row.append(links);$("#physics-map").append(row)}
+$("#physics-capstone").append(el("h3","","Physics capstone"),list(physics.capstone));
+physics.modules.forEach((m,i)=>{
+ const d=el("details","phase physics-phase");d.id="physics-module-"+(i+1);d.open=i===0;
+ const s=el("summary");const tx=el("div");tx.append(el("h3","",m.title),el("div","phase-duration",m.duration+" · "+m.readings.length+" readings · "+m.exercises.length+" exercises"));
+ const n=el("span","phase-num",savedData.physics[m.id]?"✓":i+1);s.append(n,tx,el("span","phase-chevron","›"));d.append(s);
+ const c=el("div","phase-content");c.append(h4("Goal"),el("p","",m.goal),h4("Topics"),list(m.topics),h4("Readings"));
+ for(const r of m.readings)c.append(readingItem(r));
+ c.append(h4("Exercises"),list(m.exercises));const rigor=el("div","rigor-note");rigor.append(el("strong","","Mathematical rigor"),el("p","",m.rigor));c.append(rigor);
+ c.append(h4("Math roadmap connection"),el("p","",m.roadmapLink));const chips=el("div","track-links");for(const j of m.roadmapStages)chips.append(button("Stage "+j,"section-jump",()=>openMathStage(j)));c.append(chips);
+ c.append(h4("Checkpoint"),el("p","",m.checkpoint));
+ const lbl=el("label","phase-check");const cb=el("input");cb.type="checkbox";cb.checked=!!savedData.physics[m.id];lbl.append(cb,document.createTextNode("Mark this physics module complete"));cb.addEventListener("change",()=>{savedData.physics[m.id]=cb.checked;n.textContent=cb.checked?"✓":i+1;persist();updateCounts()});c.append(lbl);d.append(c);$("#physics-modules").append(d);
 });
 $("#theme-toggle").addEventListener("click",()=>{savedData.theme=savedData.theme==="dark"?"light":"dark";document.documentElement.classList.toggle("dark",savedData.theme==="dark");persist()});
 document.documentElement.classList.toggle("dark",savedData.theme==="dark");
 $("#menu-toggle").addEventListener("click",()=>$(".sidebar").classList.toggle("open"));
-document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){e.preventDefault();if(state.view==="roadmap")setView("library");fields.search.focus()}if(e.key==="Escape")$(".sidebar").classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){e.preventDefault();if(["roadmap","physics"].includes(state.view))setView("library");fields.search.focus()}if(e.key==="Escape")$(".sidebar").classList.remove("open")});
 $("#export-progress").addEventListener("click",()=>{
  const blob=new Blob([JSON.stringify(savedData,null,2)],{type:"application/json"});const u=URL.createObjectURL(blob);const a=el("a");a.href=u;a.download="geometry-reading-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast("Reading progress exported")
 });
 $("#progress-import").addEventListener("change",async e=>{
  try{const file=e.target.files[0];if(!file)return;const d=JSON.parse(await file.text());
  if(!d||typeof d!=="object"||!d.bookmarks||!d.statuses||!d.phases)throw Error("Invalid progress file");
- const bookmarks={},statuses={},phases={};for(const p of papers){if(d.bookmarks[p.id]===true)bookmarks[p.id]=true;if(["unread","reading","read"].includes(d.statuses[p.id]))statuses[p.id]=d.statuses[p.id]}
- plan.phases.forEach((p,i)=>{if(d.phases[i]===true)phases[i]=true});savedData={bookmarks,statuses,phases,theme:d.theme==="dark"?"dark":"light"};persist();
+ const bookmarks={},statuses={},phases={},physicsProgress={};for(const p of papers){if(d.bookmarks[p.id]===true)bookmarks[p.id]=true;if(["unread","reading","read"].includes(d.statuses[p.id]))statuses[p.id]=d.statuses[p.id]}
+ plan.phases.forEach((p,i)=>{if(d.phases[i]===true)phases[i]=true});physics.modules.forEach(m=>{if(d.physics?.[m.id]===true)physicsProgress[m.id]=true});savedData={bookmarks,statuses,phases,physics:physicsProgress,theme:d.theme==="dark"?"dark":"light"};persist();
  location.reload()
  }catch{toast("Could not import that progress file")}finally{e.target.value=""}
 });

@@ -60,7 +60,32 @@
         "Compute its Hodge numbers h^(1,1)=1 and h^(2,1)=101; see how the latter relates to quintic deformations modulo projective changes of coordinates.",
         "Draw the mirror Hodge diamond and explain what changes when the Kähler and complex deformation spaces interchange."
       ],
-      "checkpoint": "Explain in your own words how a holomorphic volume form, the period map, and complexified Kähler classes enter the mirror conjecture."
+      "checkpoint": "Explain in your own words how a holomorphic volume form, the period map, and complexified Kähler classes enter the mirror conjecture.",
+      "featuredExercises": [
+        {
+          "id": "1.01",
+          "title": "Adjunction revisited",
+          "prompt": "For a smooth degree-d hypersurface X in ℙⁿ⁺¹, compute Kₓ from the conormal sequence. Apply the formula to a plane cubic, a quartic surface, and a quintic threefold."
+        },
+        {
+          "id": "1.03",
+          "title": "Fixing the Monge–Ampère constant",
+          "prompt": "Given a Ricci-flat Kähler form ωφ in the class of ω₀, determine the constant c in ωφⁿ = c iⁿ² Ω∧Ω̄. Prove uniqueness of smooth potentials modulo constants by factoring the difference of top powers and integrating by parts."
+        },
+        {
+          "id": "1.04",
+          "title": "The quintic Euler characteristic",
+          "prompt": "Compute c₁, c₂ and c₃ of a smooth quintic using the tangent-normal sequence and ∫ₓ H³ = 5. Derive χ(X), then use Lefschetz and Hodge symmetry to determine h¹˒¹ and h²˒¹."
+        },
+        {
+          "id": "1.07",
+          "title": "A family of elliptic curves",
+          "prompt": "On Eτ = ℂ/(ℤ + τℤ), compute the periods of dz. With a differentiable marking z = x + τy, differentiate its cohomology class and show the resulting class is nonzero modulo H¹˒⁰."
+        }
+      ],
+      "exerciseCount": 13,
+      "workbookUrl": "mirror-symmetry-exercises.pdf#page=2",
+      "workbookPage": 2
     },
     {
       "title": "The B-model through coherent sheaves and derived geometry",
@@ -99,7 +124,32 @@
         "Explain the integral-transform formula for a Fourier–Mukai functor and identify the kernel of the identity functor.",
         "Compute Ext groups of line bundles on projective one-space, using the identity Extⁱ(L,M)=Hⁱ(L∨⊗M)."
       ],
-      "checkpoint": "You can understand the meaning of DᵇCoh(X), why Ext groups are its graded morphisms, and what a geometric derived equivalence does."
+      "checkpoint": "You can understand the meaning of DᵇCoh(X), why Ext groups are its graded morphisms, and what a geometric derived equivalence does.",
+      "featuredExercises": [
+        {
+          "id": "2.02",
+          "title": "Ext at a point",
+          "prompt": "For a point p on a smooth projective curve C, use the resolution 0 → 𝒪C(−p) → 𝒪C → 𝒪p → 0 to compute Extⁱ(𝒪p,𝒪p). Identify Ext¹ intrinsically."
+        },
+        {
+          "id": "2.05",
+          "title": "Mapping cones concretely",
+          "prompt": "Given a cochain map f:A→B, write Cone(f)ⁿ = Bⁿ ⊕ Aⁿ⁺¹ and its signed differential. Verify that it squares to zero, derive the long exact cohomology sequence, and apply it to the inclusion 𝒪C(−p) → 𝒪C."
+        },
+        {
+          "id": "2.06",
+          "title": "Line bundles on the projective line",
+          "prompt": "For all integers a,b, compute Extⁱ(𝒪(a),𝒪(b)) on ℙ¹. Include the boundary cases b−a = −1 and −2."
+        },
+        {
+          "id": "2.11",
+          "title": "The identity Fourier–Mukai kernel",
+          "prompt": "Let Δ be the diagonal of X×X. Using the projection formula, show that the integral transform with kernel 𝒪Δ acts as the identity on perfect complexes."
+        }
+      ],
+      "exerciseCount": 13,
+      "workbookUrl": "mirror-symmetry-exercises.pdf#page=4",
+      "workbookPage": 4
     },
     {
       "title": "The symplectic side: geometry before Floer theory",
@@ -138,7 +188,32 @@
         "For a compatible J, derive the area-energy identity for a J-holomorphic map and identify where positivity enters.",
         "On the two-torus, draw Lagrangian circles of primitive slopes, calculate their intersection number, and compare algebraic and geometric intersections."
       ],
-      "checkpoint": "Given an elementary symplectic manifold and a Lagrangian, you can compute basic geometric data and describe the analytic moduli problems that appear in Floer theory."
+      "checkpoint": "Given an elementary symplectic manifold and a Lagrangian, you can compute basic geometric data and describe the analytic moduli problems that appear in Floer theory.",
+      "featuredExercises": [
+        {
+          "id": "3.02",
+          "title": "Cotangent graphs",
+          "prompt": "Show that the graph of a one-form α in T*Q is Lagrangian exactly when dα = 0, and exact precisely when α is exact. State the convention for the cotangent symplectic form."
+        },
+        {
+          "id": "3.05",
+          "title": "Moser’s argument",
+          "prompt": "For a compact manifold without boundary and a smooth path of symplectic forms ωₜ with ω̇ₜ = dσₜ, construct an isotopy φₜ such that φₜ*ωₜ = ω₀. Explain why compactness matters."
+        },
+        {
+          "id": "3.08",
+          "title": "The area–energy identity",
+          "prompt": "For a compatible J and a map u from a Riemann surface, derive the energy identity relating E(u), symplectic area, and the squared norm of the anti-complex-linear part of du. Specify your normalization and explain the equality case."
+        },
+        {
+          "id": "3.10",
+          "title": "Straight curves on a torus",
+          "prompt": "Draw two translated circles of primitive slopes (a,b), (c,d) on the standard symplectic torus with nonzero determinant. Prove that their geometric intersection count is |ad−bc|."
+        }
+      ],
+      "exerciseCount": 13,
+      "workbookUrl": "mirror-symmetry-exercises.pdf#page=6",
+      "workbookPage": 6
     },
     {
       "title": "Closed-string mirror symmetry: quantum cohomology and the quintic",
@@ -183,7 +258,32 @@
         "Using the fundamental period Σ (5d)!/(d!)⁵ zᵈ, check its Picard–Fuchs equation θ⁴−5z(5θ+1)(5θ+2)(5θ+3)(5θ+4) and compute the first several coefficients.",
         "Use the mirror theorem formula or the Clay reference to trace why the predicted degree-one rational curve count on a generic quintic is 2875; distinguish integer curve-count invariants from raw rational GW invariants."
       ],
-      "checkpoint": "Explain the A-model's quantum product and the B-model's period computation, including how a mirror map relates them. State what is proven by the mirror theorem and what isn't."
+      "checkpoint": "Explain the A-model's quantum product and the B-model's period computation, including how a mirror map relates them. State what is proven by the mirror theorem and what isn't.",
+      "featuredExercises": [
+        {
+          "id": "4.01",
+          "title": "Expected dimension from Riemann–Roch",
+          "prompt": "Derive the virtual complex dimension (1−g)(n−3)+∫β c₁(TX)+k of stable maps to an n-dimensional smooth projective target with genus g and k markings."
+        },
+        {
+          "id": "4.04",
+          "title": "The quantum product of the line",
+          "prompt": "Using the dimension constraint and three distinct point insertions, prove that the degree-one genus-zero invariant of ℙ¹ is one and derive H⋆H = q."
+        },
+        {
+          "id": "4.07",
+          "title": "Computing the 2875 lines",
+          "prompt": "Use the tautological bundle S on Gr(2,5), the six Chern roots jx+(5−j)y (0≤j≤5) of Sym⁵ S*, and the Grassmannian integration formula stated in the workbook to calculate the top Chern integral. State the transversality assumption."
+        },
+        {
+          "id": "4.08",
+          "title": "Generating a fundamental period",
+          "prompt": "Let a_d = (5d)!/(d!)⁵, Π₀(z)=Σ a_d zᵈ, and θ=z d/dz. Derive the recurrence and verify that [θ⁴−5z(5θ+1)(5θ+2)(5θ+3)(5θ+4)]Π₀=0. Compute a₁ and a₂."
+        }
+      ],
+      "exerciseCount": 13,
+      "workbookUrl": "mirror-symmetry-exercises.pdf#page=8",
+      "workbookPage": 8
     },
     {
       "title": "Lagrangian Floer theory and Fukaya categories",
@@ -222,7 +322,32 @@
         "Draw a holomorphic quadrilateral and identify the boundary degenerations leading to associativity up to homotopy.",
         "Explain, with a single concrete example, how a local system on a Lagrangian changes its Floer morphisms."
       ],
-      "checkpoint": "State the definition of objects and cochain-level morphisms in a suitable Fukaya category; explain the geometric meaning of m₁, m₂ and m₃ and why caveats about bubbling matter."
+      "checkpoint": "State the definition of objects and cochain-level morphisms in a suitable Fukaya category; explain the geometric meaning of m₁, m₂ and m₃ and why caveats about bubbling matter.",
+      "featuredExercises": [
+        {
+          "id": "5.01",
+          "title": "Exact graphs and the Morse model",
+          "prompt": "For L₀ the zero section and L₁ = graph(ε df) in T*Q, prove that transverse intersections are the critical points of a Morse function f. Calculate the action from primitives and explain the connection to a Morse complex."
+        },
+        {
+          "id": "5.03",
+          "title": "Strip energy and action",
+          "prompt": "For two compact exact Lagrangians and a finite-energy holomorphic strip between them, apply Stokes on truncated strips to derive the action-difference formula. Explain why nonconstant strips strictly decrease the correctly signed action."
+        },
+        {
+          "id": "5.04",
+          "title": "Floer cochains from a surface diagram",
+          "prompt": "Take two straight primitive nonparallel circles on a flat torus. Count intersections by a determinant, and use lifts to the plane and positivity of energy to exclude nonconstant strips. Interpret the resulting Floer rank under standard unobstructed hypotheses."
+        },
+        {
+          "id": "5.08",
+          "title": "Why the differential squares to zero",
+          "prompt": "Assume regularity, compactness and gluing identify the boundary of each compactified one-dimensional strip moduli space with broken pairs of rigid strips. Prove m₁²=0 over 𝔽₂ and identify the assumptions that exclude bubbling."
+        }
+      ],
+      "exerciseCount": 13,
+      "workbookUrl": "mirror-symmetry-exercises.pdf#page=10",
+      "workbookPage": 10
     },
     {
       "title": "Homological mirror symmetry in dimension one",
@@ -267,7 +392,32 @@
         "Trace one explicit composition of two morphisms in Polishchuk–Zaslow, interpreting the theta-function sum as triangle counts.",
         "Write a statement of HMS that specifies the necessary derived/split-closed category and coefficient choices rather than treating bare Lagrangians and sheaves as the entire categories."
       ],
-      "checkpoint": "You can present the elliptic mirror correspondence, including an example of both morphisms and composition, and explain why matching Euler characteristics alone is not an equivalence proof."
+      "checkpoint": "You can present the elliptic mirror correspondence, including an example of both morphisms and composition, and explain why matching Euler characteristics alone is not an equivalence proof.",
+      "featuredExercises": [
+        {
+          "id": "6.01",
+          "title": "Elliptic Riemann–Roch",
+          "prompt": "For a line bundle L of degree d on an elliptic curve, compute h⁰(L), h¹(L) for d>0, d<0, and d=0. Treat the trivial and nontrivial degree-zero cases separately."
+        },
+        {
+          "id": "6.02",
+          "title": "Intersection versus Euler pairing",
+          "prompt": "For vector bundles F₀,F₁ of ranks r₀,r₁ and degrees d₀,d₁, derive χ(F₀,F₁)=r₀d₁−r₁d₀. Compare with the oriented intersection number of circles of primitive slopes (rᵢ,dᵢ) on the mirror torus."
+        },
+        {
+          "id": "6.09",
+          "title": "Theta functions by their functional equation",
+          "prompt": "For τ in the upper half-plane, verify normal convergence and the two transformation laws of θ(z;τ)=Σₙ exp(πin²τ+2πinz) under z→z+1 and z→z+τ. Explain the corresponding line bundle."
+        },
+        {
+          "id": "6.10",
+          "title": "Triangle counts and theta series",
+          "prompt": "Choose an explicit composition from Polishchuk–Zaslow. Draw its lifts in the universal cover of the torus, track area and holonomy weights of triangles, and compare their series with the theta-function multiplication formula."
+        }
+      ],
+      "exerciseCount": 13,
+      "workbookUrl": "mirror-symmetry-exercises.pdf#page=12",
+      "workbookPage": 12
     },
     {
       "title": "SYZ: geometric mirror construction and degeneration",
@@ -312,7 +462,32 @@
         "Compute the dual holonomy of a two-dimensional integral affine base with a prescribed unipotent monodromy matrix.",
         "Explain what fails in naive fiberwise T-duality near a singular torus fiber and why instanton corrections can matter."
       ],
-      "checkpoint": "Explain semi-flat SYZ, the role of singular fibers and wall-crossing, and the distinction between the geometric conjecture and established results."
+      "checkpoint": "Explain semi-flat SYZ, the role of singular fibers and wall-crossing, and the distinction between the geometric conjecture and established results.",
+      "featuredExercises": [
+        {
+          "id": "7.01",
+          "title": "Flat special Lagrangians and phase",
+          "prompt": "For the graph y=Ax in ℂⁿ with A real symmetric, prove it is Lagrangian and compute its phase from det(I+iA). Express the phase using the eigenvalues of A."
+        },
+        {
+          "id": "7.03",
+          "title": "Calibration inequality from linear algebra",
+          "prompt": "For an orthonormal real n-frame in ℂⁿ, use Hadamard’s inequality to prove |Ω(v₁,…,vₙ)|≤1. Determine equality for a Lagrangian plane and deduce the flat calibration property."
+        },
+        {
+          "id": "7.05",
+          "title": "Monodromy and the inverse transpose",
+          "prompt": "For integral monodromy M=[[1,k],[0,1]], compute the induced monodromy on the dual torus lattice and verify preservation of the natural pairing. Find the invariant sublattices if k≠0."
+        },
+        {
+          "id": "7.10",
+          "title": "Infinitesimal special Lagrangian deformations",
+          "prompt": "Associate a one-form α to a normal variation of a compact special Lagrangian using ω. Derive dα=0 from Cartan’s formula; consult McLean for the phase linearization and precisely state the moduli theorem."
+        }
+      ],
+      "exerciseCount": 13,
+      "workbookUrl": "mirror-symmetry-exercises.pdf#page=14",
+      "workbookPage": 14
     },
     {
       "title": "Research directions: toric mirrors, flops and beyond",
@@ -369,7 +544,32 @@
         "Explain how a threefold flop can preserve the appropriate derived categorical data while changing geometric models.",
         "Choose one advanced paper and produce a two-page précis: statement, hypotheses, examples, proof strategy, key lemmas and questions."
       ],
-      "checkpoint": "You can identify which form of mirror symmetry a research paper proves, which assumptions it needs, and which geometric machinery it uses."
+      "checkpoint": "You can identify which form of mirror symmetry a research paper proves, which assumptions it needs, and which geometric machinery it uses.",
+      "featuredExercises": [
+        {
+          "id": "8.01",
+          "title": "Polar of the diamond",
+          "prompt": "Compute the polar of conv{(1,0),(0,1),(−1,0),(0,−1)} using the inequality ⟨m,n⟩≥−1. Check both polytopes are lattice polytopes with the origin interior."
+        },
+        {
+          "id": "8.04",
+          "title": "The Landau–Ginzburg mirror of the projective line",
+          "prompt": "For q≠0 and W(z)=z+q/z on ℂ*, compute its critical points and logarithmic Jacobian algebra. Compare it with ℂ[H]/(H²−q), the small quantum ring of ℙ¹."
+        },
+        {
+          "id": "8.08",
+          "title": "The ordinary double point and its small resolutions",
+          "prompt": "Write xy−zw=0 as a rank-at-most-one condition on a 2×2 matrix. Construct the two incidence varieties using its image and kernel lines. Show they are small resolutions with exceptional ℙ¹ and identify their total-space models."
+        },
+        {
+          "id": "8.13",
+          "title": "Research synthesis",
+          "prompt": "Choose a research paper on SYZ, toric mirrors or HMS. Write a two-page précis: exact theorem and hypotheses, one example, proof architecture, two lemmas you can verify, and a remaining question. Distinguish physical motivation from established mathematical results."
+        }
+      ],
+      "exerciseCount": 13,
+      "workbookUrl": "mirror-symmetry-exercises.pdf#page=16",
+      "workbookPage": 16
     }
   ],
   "routes": [

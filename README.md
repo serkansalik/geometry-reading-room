@@ -1,6 +1,6 @@
 # The Geometry Reading Room
 
-A static, dependency-free geometry reading library organized around the 25 chapters of *A Geometer’s Theorem Arsenal*, with an eight-stage, geometry-first mirror symmetry roadmap. Each broad topic has separate sections for expository readings (especially established textbooks and authoritative surveys) and research papers (especially landmark original work).
+A static, dependency-free geometry reading library organized around the 25 chapters of *A Geometer’s Theorem Arsenal*, with an eight-stage, geometry-first mirror symmetry roadmap, an eight-module physics-for-mathematicians companion, and a 104-problem exercise workbook. Each broad topic has separate sections for expository readings (especially established textbooks and authoritative surveys) and research papers (especially landmark original work).
 
 ## Open locally
 
@@ -19,7 +19,10 @@ A personal GitHub Pages site ordinarily serves content publicly, even when its s
 
 - `papers.json`: add or edit individual items. Each item has a unique `id`, title, authors, year if known, topic, type, suggested level, external URL, and one-sentence note.
 - `topic-meta.json`: chapter topics and associated theorem keywords.
-- `mirror-plan.json`: edit the roadmap, reading assignments, exercises, and checkpoints.
+- `mirror-plan.json`: edit the roadmap, reading assignments, featured exercises, workbook page links, and checkpoints.
+- `physics-track.json`: the eight physics modules, reading assignments, exercises, rigor notes, and connections to the mathematics roadmap.
+- `mirror-exercises.json`: the complete exercise bank, 13 problems per stage.
+- `mirror-symmetry-exercises.tex` and `mirror-symmetry-exercises.pdf`: typeset source and compiled workbook (XeLaTeX). After editing the workbook, verify stage page numbers in the PDF against `mirror-plan.json`.
 - After changes, run `python3 build-data.py` to regenerate `data.js` (only Python's standard library required).
 - `index.html`, `styles.css`, and `app.js`: site layout, theme, and interactivity.
 

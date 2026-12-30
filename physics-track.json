@@ -1,0 +1,510 @@
+{
+  "title": "Physics for a geometer: the road to mirror symmetry",
+  "intro": "Learn only the theoretical physics needed to understand why the mirror conjectures were formulated and how the A- and B-models work. Your existing complex and Kähler geometry lets you move quickly through target-space geometry; devote most of the time to quantum mechanics, field theory, supersymmetry, and worldsheet physics. This is a companion to—not a replacement for—the mathematical mirror-symmetry roadmap. It can be followed in parallel over roughly 20–24 weeks at 4–6 hours/week, or as a selective 12–16 week introduction by prioritizing the core assignments.",
+  "assumptions": [
+    "Comfortable with complex and Kähler geometry and differential forms; basic analysis, ordinary differential equations, and linear algebra assumed.",
+    "Begin without assuming prior physics or expertise in symplectic topology, derived categories, Floer theory, or functional analysis.",
+    "Units may be chosen to set ℏ=1; retain α′ explicitly in T-duality calculations to avoid radius-normalization mistakes.",
+    "The primary thread is the physics portion of Hori et al., Mirror Symmetry, Clay Mathematics Monograph 1 (2003). It is free to read online.",
+    "Quantum field theory, path integrals, and interacting sigma-model dualities are often formal or heuristic. Treat precise mathematical theorems (e.g. Hodge theory, the elliptic-curve HMS example, virtual curve invariants) and physical predictions as distinct categories of knowledge."
+  ],
+  "anchor": {
+    "title": "Mirror Symmetry",
+    "authors": "Kentaro Hori, Sheldon Katz, Albrecht Klemm, Rahul Pandharipande, Richard Thomas, Cumrun Vafa, Ravi Vakil, Eric Zaslow",
+    "url": "https://www.claymath.org/wp-content/uploads/2022/03/Mirror-Symmetry.pdf",
+    "assignment": "Keep a copy as the main text; the physics modules below identify specific chapters or sections in this verified edition."
+  },
+  "modules": [
+    {
+      "id": "phys-01",
+      "title": "Classical mechanics: geometry of action and phase space",
+      "duration": "2 weeks",
+      "goal": "Translate differential geometry into the variational and Hamiltonian language physicists use, and understand symmetries as conservation laws.",
+      "topics": [
+        "Action ∫L(q,q̇,t)dt, first variations and Euler–Lagrange equations",
+        "Legendre transform, cotangent phase space T*Q, the canonical 1-form and symplectic structure",
+        "Hamiltonian vector fields, Poisson brackets, Noether theorem and momentum maps",
+        "Geodesic motion, constraints, gauge reduction and Kähler quotients"
+      ],
+      "readings": [
+        {
+          "title": "Classical Dynamics",
+          "authors": "David Tong",
+          "url": "https://davidtong.org/teaching/classical-dynamics/",
+          "assignment": "Core: the Lagrangian and Hamiltonian formulations; study simple equations of motion rather than the full rigid-body treatment."
+        },
+        {
+          "title": "Mathematical Methods of Classical Mechanics",
+          "authors": "V. I. Arnold",
+          "url": "https://link.springer.com/book/10.1007/978-1-4757-2063-1",
+          "assignment": "Primary geometry reference; study the transition from variational mechanics to symplectic phase spaces."
+        }
+      ],
+      "exercises": [
+        "For the Lagrangian L(q,v)=m g_q(v,v)/2 on a Riemannian manifold, calculate the Euler–Lagrange equation in coordinates and identify the geodesic equation.",
+        "Derive the Hamiltonian of a particle moving in a potential from the Legendre transform. Compute the Hamiltonian vector field with an explicitly stated sign convention.",
+        "For a circle acting on a cotangent bundle by cotangent lift, derive the corresponding conserved momentum as evaluation of the covector on the generating vector field.",
+        "Compute the symplectic quotient of Cⁿ by the scalar U(1) action at a positive moment-map value and reconcile it with the projective-space description."
+      ],
+      "checkpoint": "Without physics notation confusion, derive Newton/geodesic equations from an action and express them as Hamiltonian flow.",
+      "rigor": "Fully rigorous finite-dimensional geometry. Keep canonical conventions consistent when deriving formulas; a gauge-theory path integral is not needed.",
+      "roadmapStages": [
+        3,
+        5,
+        7,
+        8
+      ],
+      "roadmapLink": "Complete this alongside stage 3; momentum and reduction will reappear in gauged linear sigma models and toric geometry."
+    },
+    {
+      "id": "phys-02",
+      "title": "Quantum mechanics: operators, states and Euclidean propagation",
+      "duration": "3 weeks",
+      "goal": "Understand quantum dynamics and spectral operators sufficiently to see supersymmetry and localization as geometric constructions rather than mystifying formalism.",
+      "topics": [
+        "Hilbert spaces, self-adjoint operators and spectral theory",
+        "Canonical commutation relations [Q,P]=iℏ; Schrödinger vs Heisenberg picture",
+        "Harmonic oscillator; raising and lowering operators",
+        "Hamiltonians on manifolds, heat kernel and Euclidean evolution e^(-tH)",
+        "Path integrals as formal representations of propagators; imaginary time and Feynman–Kac"
+      ],
+      "readings": [
+        {
+          "title": "Quantum Theory for Mathematicians",
+          "authors": "Brian C. Hall",
+          "url": "https://link.springer.com/book/10.1007/978-1-4614-7116-5",
+          "assignment": "Core: read the mathematical foundations, canonical quantization, harmonic oscillator, and spectral theory; use the rigorous operator viewpoint."
+        },
+        {
+          "title": "Quantum Mechanics",
+          "authors": "David Tong",
+          "url": "https://davidtong.org/teaching/quantum-mechanics/",
+          "assignment": "Use as a companion for direct calculations with wavefunctions, eigenstates, and operators."
+        },
+        {
+          "title": "Mirror Symmetry",
+          "authors": "Kentaro Hori, Sheldon Katz, Albrecht Klemm, Rahul Pandharipande, Richard Thomas, Cumrun Vafa, Ravi Vakil, Eric Zaslow",
+          "url": "https://www.claymath.org/wp-content/uploads/2022/03/Mirror-Symmetry.pdf",
+          "assignment": "Read §10.1 for the physics language of quantum mechanics, then skim §10.5 for the later semiclassical/instanton perspective."
+        }
+      ],
+      "exercises": [
+        "Solve the spectral problem for −d²/dx² on the circle using Fourier modes. Compare the unitary propagator and heat semigroup.",
+        "Using a and a†, prove the harmonic oscillator eigenvalue ladder and compute its partition function Tr(e^(-βH)).",
+        "Compute the Euclidean free-particle Gaussian kernel by Fourier transform and verify its semigroup composition property.",
+        "Write the quantum Hamiltonian given by the Hodge Laplacian on differential forms of a compact Riemannian manifold. Identify its zero modes."
+      ],
+      "checkpoint": "Explain what a quantum state, observable, Hamiltonian, partition function and ground state are, and how compact-manifold geometry enters them.",
+      "rigor": "Operator and heat-semigroup calculations are rigorous when domains are controlled. Oscillatory real-time path integrals written as integrals over all paths generally need interpretation; Euclidean probabilistic constructions are rigorous under suitable hypotheses.",
+      "roadmapStages": [
+        1,
+        3,
+        5
+      ],
+      "roadmapLink": "Read independently of the math track, but use the geometric Hodge Laplacian as a link back to stage 1."
+    },
+    {
+      "id": "phys-03",
+      "title": "Quantum field theory and path integrals",
+      "duration": "3 weeks",
+      "goal": "Learn the minimal vocabulary of a field theory and become comfortable calculating in toy models, without a lengthy detour into particle physics.",
+      "topics": [
+        "Fields as maps or sections on spacetime; local actions and equations of motion",
+        "Free scalar fields, Gaussian integral, propagator, covariance and Wick's rule",
+        "Correlation functions and generating functionals; perturbative expansions",
+        "Euclidean versus Lorentzian formulations; regularization and renormalization",
+        "Grassmann variables and fermionic Gaussian integrals; zero-dimensional toy QFT"
+      ],
+      "readings": [
+        {
+          "title": "Quantum Field Theory: A Tourist Guide for Mathematicians",
+          "authors": "Gerald B. Folland",
+          "url": "https://books.google.com/books/about/Quantum_Field_Theory_A_Tourist_Guide_for.html?id=nPEbEAAAQBAJ",
+          "assignment": "Core: select the introduction to classical fields, free-field quantization, propagators and perturbation theory. Avoid spending time on particle phenomenology."
+        },
+        {
+          "title": "Quantum Field Theory",
+          "authors": "David Tong",
+          "url": "https://www.damtp.cam.ac.uk/user/tong/qft.htm",
+          "assignment": "Read the free scalar and interacting scalar theory for concrete computations; use the notes to understand the logic of Feynman diagrams."
+        },
+        {
+          "title": "Mirror Symmetry",
+          "authors": "Kentaro Hori, Sheldon Katz, Albrecht Klemm, Rahul Pandharipande, Richard Thomas, Cumrun Vafa, Ravi Vakil, Eric Zaslow",
+          "url": "https://www.claymath.org/wp-content/uploads/2022/03/Mirror-Symmetry.pdf",
+          "assignment": "Read Chapters 8–9 closely (especially §§9.1–9.4); these finite-dimensional models bridge rigorous mathematics and formal field theory."
+        },
+        {
+          "title": "Renormalisation and the Batalin-Vilkovisky formalism",
+          "authors": "Kevin Costello",
+          "url": "https://arxiv.org/abs/0706.1533",
+          "assignment": "Optional advanced mathematical perspective; read the introduction, not the complete technical construction."
+        }
+      ],
+      "exercises": [
+        "Compute Z(J)=∫exp(−xᵀAx/2+Jᵀx)dx for real positive-definite A, then differentiate at J=0 to establish the two- and four-point Gaussian correlations.",
+        "Formally expand ∫exp(−x²/2−λx⁴/4!)dx through second order in λ and calculate the coefficients. Explain why the resulting Taylor-like series need not converge.",
+        "For two Grassmann generators θ₁,θ₂, evaluate their finite-dimensional Gaussian integral with a fixed Berezin integration order; compare with the ordinary Gaussian.",
+        "Derive the Green operator for −Δ+m² on a flat compact torus by Fourier expansion. Interpret its diagonal as the source of ultraviolet issues."
+      ],
+      "checkpoint": "Given an action, write the formal partition function, derive free correlators, identify perturbative corrections and explain why renormalization is needed.",
+      "rigor": "Finite-dimensional Gaussian and Berezin integrals and Fourier-series computations are rigorous. Formal measures Dφ and perturbative diagram expansions of general interacting QFT are not automatically rigorous constructions. Costello's framework addresses perturbative renormalization under specific hypotheses.",
+      "roadmapStages": [
+        4,
+        5,
+        6
+      ],
+      "roadmapLink": "Useful before the enumerative and Floer sides; the field-integral viewpoint motivates curve localization without replacing its analysis."
+    },
+    {
+      "id": "phys-04",
+      "title": "Supersymmetry: the geometric model in one dimension",
+      "duration": "3 weeks",
+      "goal": "Understand supercharges, cohomology of states, the Witten index and localization through the rigorous example of supersymmetric quantum mechanics.",
+      "topics": [
+        "Z₂-graded Hilbert spaces, odd operators and superalgebras",
+        "Nilpotent supercharge Q and anticommutator {Q,Q†}=H (up to normalization)",
+        "Paired positive-energy states, unpaired ground states, Witten index Tr((-1)^F e^(-βH))",
+        "Supersymmetric mechanics on differential forms, de Rham and Dolbeault complexes",
+        "Witten deformation, Morse theory and finite-/infinite-dimensional localization"
+      ],
+      "readings": [
+        {
+          "title": "Supersymmetric Quantum Mechanics",
+          "authors": "David Tong",
+          "url": "https://davidtong.org/teaching/supersymmetric-quantum-mechanics/",
+          "assignment": "Core text: follow the superalgebra, supersymmetric harmonic oscillator, supersymmetric sigma models, index and Morse-theory applications."
+        },
+        {
+          "title": "Supersymmetry and Morse theory",
+          "authors": "Edward Witten",
+          "url": "https://math.berkeley.edu/~gbeiner/texts/Witten_Morse_Theory.pdf",
+          "assignment": "Read the original construction of the deformed de Rham differential and the geometric consequences; this is one of the most relevant physics-to-geometry papers."
+        },
+        {
+          "title": "Mirror Symmetry",
+          "authors": "Kentaro Hori, Sheldon Katz, Albrecht Klemm, Rahul Pandharipande, Richard Thomas, Cumrun Vafa, Ravi Vakil, Eric Zaslow",
+          "url": "https://www.claymath.org/wp-content/uploads/2022/03/Mirror-Symmetry.pdf",
+          "assignment": "Read §§10.2 and 10.4; return to §9.3 to compare finite-dimensional localization."
+        }
+      ],
+      "exercises": [
+        "On Ω*(M) for compact M, take Q=d and Q†=d*. Verify Q²=0 and {Q,Q†}=Δ. Explain why supersymmetric ground states are harmonic forms.",
+        "Prove algebraically that positive eigenvalues give equal even and odd contributions to the Witten index and use Hodge theory to identify the index with χ(M).",
+        "Introduce d_t=e^(-tf)d e^(tf)=d+t df∧. Verify d_t²=0 and show how its Laplacian develops a t²|df|² potential, identifying the terms conceptually.",
+        "Compute the Morse critical points and signs for the height function on S², and compare their index sum with the supersymmetric index."
+      ],
+      "checkpoint": "Use supersymmetric quantum mechanics to explain cohomology of supercharges, cancellations and localization; connect the same ideas to the later A- and B-twists.",
+      "rigor": "The de Rham operator, Hodge spectral pairing and Witten deformation have mathematically rigorous formulations. The broader assertion that a path integral localizes on instantons requires additional estimates, compactification and control of boundaries.",
+      "roadmapStages": [
+        1,
+        4,
+        5
+      ],
+      "roadmapLink": "A bridge between your Hodge-theoretic understanding and the construction of Floer complexes."
+    },
+    {
+      "id": "phys-05",
+      "title": "Two-dimensional conformal field theory and toroidal worldsheets",
+      "duration": "3 weeks",
+      "goal": "Understand why two dimensions are special and how conformal symmetry and the free compact boson produce the elementary T-duality model.",
+      "topics": [
+        "Worldsheet Σ as a Riemann surface, local conformal transformations and light-cone coordinates",
+        "Wick rotation and z, z̄; left-moving versus right-moving modes",
+        "Stress tensor, conformal weights, operator product expansions, Virasoro algebra and central charge",
+        "Free compact boson on a target circle; momentum and winding sectors",
+        "Worldsheet fermions, spin structures, supersymmetric extension to N=(2,2)"
+      ],
+      "readings": [
+        {
+          "title": "String Theory",
+          "authors": "David Tong",
+          "url": "https://davidtong.org/teaching/string-theory/",
+          "assignment": "Core free lecture notes: work through the worldsheet and conformal field theory material, then the compactification and T-duality discussion."
+        },
+        {
+          "title": "Applied Conformal Field Theory",
+          "authors": "Paul Ginsparg",
+          "url": "https://arxiv.org/abs/hep-th/9108028",
+          "assignment": "Read the initial concepts, free-boson examples and compactification; use for OPEs and conformal symmetry."
+        },
+        {
+          "title": "Conformal Field Theory",
+          "authors": "Philippe Di Francesco, Pierre Mathieu, David Sénéchal",
+          "url": "https://link.springer.com/book/10.1007/978-1-4612-2256-9",
+          "assignment": "Optional reference on two-dimensional conformal symmetry, representations, and free-field calculations."
+        },
+        {
+          "title": "Mirror Symmetry",
+          "authors": "Kentaro Hori, Sheldon Katz, Albrecht Klemm, Rahul Pandharipande, Richard Thomas, Cumrun Vafa, Ravi Vakil, Eric Zaslow",
+          "url": "https://www.claymath.org/wp-content/uploads/2022/03/Mirror-Symmetry.pdf",
+          "assignment": "Read §§11.1–11.3, then Chapter 12, particularly §12.4 for the statement of mirror symmetry in superconformal language."
+        }
+      ],
+      "exercises": [
+        "Derive the classical wave equation on a two-dimensional cylinder and its decomposition into left- and right-moving functions.",
+        "Verify the Witt-algebra relation [−z^(m+1)∂z,−z^(n+1)∂z]=(m−n)(−z^(m+n+1)∂z). Identify what changes in its central extension.",
+        "For a boson compactified on radius R, calculate the momentum and winding quantum numbers and check the exchange R↔α′/R, n↔w in the zero-mode energy.",
+        "Take a simple free boson stress tensor and contract fields using Wick's rule to identify the most singular term in a stress-tensor OPE."
+      ],
+      "checkpoint": "Explain the left/right decomposition, the role of conformal symmetry and the elementary momentum–winding exchange underlying T-duality.",
+      "rigor": "Free-field mode computations and representation theory can be formulated rigorously. OPE manipulations require a selected framework and domain; interacting worldsheet SCFTs on general Calabi–Yau targets are not known to have universal rigorous constructions.",
+      "roadmapStages": [
+        6,
+        7
+      ],
+      "roadmapLink": "Finish this before geometric SYZ; the elliptic-curve example is a natural first target for the physical picture."
+    },
+    {
+      "id": "phys-06",
+      "title": "N=(2,2) sigma models, Kähler targets and renormalization",
+      "duration": "3 weeks",
+      "goal": "See the geometry of the Calabi–Yau target directly in supersymmetric action functionals, and understand why Kähler geometry and Fano/CY phases enter.",
+      "topics": [
+        "Nonlinear sigma model fields φ:Σ→X; kinetic action and harmonic-map equation; fermions valued in pullbacks of TX",
+        "Kähler targets for ordinary N=(2,2) supersymmetric sigma models with no torsion or H-flux",
+        "Vector and axial R-symmetries, anomaly and c₁(X)",
+        "B-field and complexified Kähler data; topological terms",
+        "Landau–Ginzburg models with holomorphic superpotential W; gauged linear sigma models and quotient phases",
+        "One-loop sigma-model beta function proportional to Ricci curvature; contrast with the geometric Kähler–Ricci flow"
+      ],
+      "readings": [
+        {
+          "title": "Mirror Symmetry",
+          "authors": "Kentaro Hori, Sheldon Katz, Albrecht Klemm, Rahul Pandharipande, Richard Thomas, Cumrun Vafa, Ravi Vakil, Eric Zaslow",
+          "url": "https://www.claymath.org/wp-content/uploads/2022/03/Mirror-Symmetry.pdf",
+          "assignment": "Main reading: Chapters 12–13, then §14.2 and §§15.1, 15.3–15.4. Prioritize geometric examples on projective spaces, tori and hypersurfaces."
+        },
+        {
+          "title": "Phases of N=2 Theories In Two Dimensions",
+          "authors": "Edward Witten",
+          "url": "https://arxiv.org/abs/hep-th/9301042",
+          "assignment": "Read the original paper's framing and examples of gauged linear sigma-model phases. Its relation to birational geometry should be especially interesting."
+        },
+        {
+          "title": "Nonlinear Models in 2 + ε Dimensions",
+          "authors": "Daniel Friedan",
+          "url": "https://www.physics.rutgers.edu/~friedan/papers/Annals_of_Physics_163_2_318_1985.pdf",
+          "assignment": "Optional historical anchor for the Ricci-curvature relationship with renormalization. Focus on the introduction and geometric meaning."
+        }
+      ],
+      "exercises": [
+        "Derive the harmonic map equation from the Dirichlet energy. On Kähler X, show by the energy-area identity that holomorphic maps are stationary and minimize energy in a fixed suitable homology class.",
+        "For CPⁿ, compute c₁(TCPⁿ)=(n+1)H via the Euler sequence, and explain the implication for the axial R-symmetry of the ordinary model.",
+        "For a GLSM with U(1) charges 1,1,...,1,−d and superpotential P·G_d(X), compute the sum of charges and use adjunction to identify the Calabi–Yau condition d=n+1 for G_d on CPⁿ.",
+        "Explain why the classical quotient phases of this GLSM can describe a hypersurface or a Landau–Ginzburg orbifold, and why equivalence of infrared physics is stronger than identifying their classical spaces."
+      ],
+      "checkpoint": "Write down the bosonic sigma-model action, understand its Kähler/supersymmetric enhancement, and explain the relation between the Calabi–Yau condition and axial symmetry in the ordinary model.",
+      "rigor": "Classical action variations, moment-map reductions, Chern-class computations and energy identities are rigorous. One-loop beta functions, anomalies and RG fixed points are physical perturbative statements; Ricci-flat target metrics alone should not be treated as a complete SCFT construction or proof of mirror equivalence.",
+      "roadmapStages": [
+        1,
+        3,
+        4,
+        8
+      ],
+      "roadmapLink": "Connects the geometric Kähler/Ricci and birational material with the worldsheet models."
+    },
+    {
+      "id": "phys-07",
+      "title": "Topological twisting: the A-model and the B-model",
+      "duration": "4 weeks",
+      "goal": "Understand the actual physics objects that mirror symmetry exchanges, distinguishing the closed-string rings from the open-string categories.",
+      "topics": [
+        "Topological twist as modification of worldsheet spin by an R-symmetry; scalar nilpotent supercharge",
+        "BRST cohomology and Q-exact deformations; metric independence under appropriate assumptions",
+        "A-twist, dependence on symplectic and B-field data, localization on holomorphic maps, Gromov–Witten theory",
+        "B-twist, dependence on complex structure, localization on constant maps, polyvector-field Dolbeault cohomology on a Calabi–Yau",
+        "Chiral ring, Yukawa couplings, genus-zero products and the Landau–Ginzburg Jacobian ring",
+        "Open worldsheets: A-branes and Fukaya geometry; B-branes and coherent complexes"
+      ],
+      "readings": [
+        {
+          "title": "Mirror Symmetry",
+          "authors": "Kentaro Hori, Sheldon Katz, Albrecht Klemm, Rahul Pandharipande, Richard Thomas, Cumrun Vafa, Ravi Vakil, Eric Zaslow",
+          "url": "https://www.claymath.org/wp-content/uploads/2022/03/Mirror-Symmetry.pdf",
+          "assignment": "Read Chapter 16, especially §§16.1–16.4, and Chapter 19. This is the central module; reconstruct the examples rather than memorizing twist nomenclature."
+        },
+        {
+          "title": "Mirror Manifolds and Topological Field Theory",
+          "authors": "Edward Witten",
+          "url": "https://arxiv.org/abs/hep-th/9112056",
+          "assignment": "Seminal physics exposition of twisting N=2 sigma models and the mirror dictionary."
+        },
+        {
+          "title": "Topological Sigma Models",
+          "authors": "Edward Witten",
+          "url": "https://www.ias.edu/sites/default/files/sns/%5B111%5DCommMathPhys118-1988.pdf",
+          "assignment": "Original A-model source; study the topological structure and holomorphic-map interpretation."
+        },
+        {
+          "title": "Lectures on Mirror Symmetry, Derived Categories, and D-branes",
+          "authors": "Anton Kapustin, Dmitri Orlov",
+          "url": "https://arxiv.org/abs/math/0308173",
+          "assignment": "Read the brane interpretation as a companion to the mathematical roadmap's derived- and Fukaya-category stages."
+        }
+      ],
+      "exercises": [
+        "From the two-dimensional sigma-model energy identity E=∫φ*ω+2∥∂̄φ∥² with consistent conventions, explain why A-model localization is expected to favor holomorphic maps.",
+        "For a Calabi–Yau n-fold with holomorphic volume form Ω, exhibit the contraction isomorphism ΛᵖT_X≅Ω_X^(n−p). Interpret H^q(X,ΛᵖT_X) in Hodge-theoretic terms.",
+        "Compare the classical cohomology ring of CP¹, H²=0 in a shorthand where H denotes the degree-two class, with its small quantum ring H⋆H=q. For W(z)=z+q/z, derive Jac(W)=C[z,z⁻¹]/(z−q/z) using the logarithmic derivative and compare the rings.",
+        "For an elliptic curve, describe a skyscraper sheaf and a mirror Lagrangian circle carrying a flat local system. Explain why counting intersections alone does not determine all compositions."
+      ],
+      "checkpoint": "State precisely what the two topological twists retain, give one closed-string example and outline their open-string brane interpretation. Explain why these are related but distinct versions of mirror symmetry.",
+      "rigor": "The polyvector Dolbeault complex, Gromov–Witten theory for suitable targets, and specific Fukaya/derived categories are well-defined mathematical objects when hypotheses and virtual/obstruction data are supplied. Formal BRST path-integral arguments guide their construction; they do not prove general HMS or all-genus enumerative identities.",
+      "roadmapStages": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "roadmapLink": "Complete stages 2–5 of the math plan in parallel; the closed-string and open-string formulations should now illuminate each other."
+    },
+    {
+      "id": "phys-08",
+      "title": "T-duality, Landau–Ginzburg mirrors and the SYZ picture",
+      "duration": "3 weeks",
+      "goal": "Bring the physical arguments together and understand which parts motivate, and which parts are established by, modern geometric mirror symmetry.",
+      "topics": [
+        "Circle T-duality as exchange of momentum and winding; dualization of torus fibers",
+        "Buscher procedure: gauge an isometric direction and introduce a dual Lagrange multiplier",
+        "Hori–Vafa duality for gauged linear sigma models and exponential superpotentials",
+        "D-branes, torus-local-system moduli and the SYZ conjectural mechanism",
+        "Instanton corrections, singular fibers, wall-crossing; physical versus mathematical mirror theorems"
+      ],
+      "readings": [
+        {
+          "title": "Mirror Symmetry",
+          "authors": "Kentaro Hori, Sheldon Katz, Albrecht Klemm, Rahul Pandharipande, Richard Thomas, Cumrun Vafa, Ravi Vakil, Eric Zaslow",
+          "url": "https://www.claymath.org/wp-content/uploads/2022/03/Mirror-Symmetry.pdf",
+          "assignment": "Read §11.2 and all of Chapter 20; note especially §20.1, which specifies what is meant by a physics proof."
+        },
+        {
+          "title": "Path-integral derivation of quantum duality in nonlinear sigma-models",
+          "authors": "T. H. Buscher",
+          "url": "https://www.sciencedirect.com/science/article/pii/0370269388906028",
+          "assignment": "Optional original derivation, emphasizing the gauging and dualization of an isometry."
+        },
+        {
+          "title": "Mirror Symmetry",
+          "authors": "Kentaro Hori, Cumrun Vafa",
+          "url": "https://arxiv.org/abs/hep-th/0002222",
+          "assignment": "Primary research destination: focus on the toric and hypersurface mirror derivations and their limitations."
+        },
+        {
+          "title": "Mirror Symmetry is T-Duality",
+          "authors": "Andrew Strominger, Shing-Tung Yau, Eric Zaslow",
+          "url": "https://arxiv.org/abs/hep-th/9606040",
+          "assignment": "Connect the physical D-brane argument to the dual special Lagrangian torus fibration proposal."
+        },
+        {
+          "title": "Mirror Symmetry and the Strominger-Yau-Zaslow conjecture",
+          "authors": "Mark Gross",
+          "url": "https://arxiv.org/abs/1212.4220",
+          "assignment": "Use the mathematics survey to distinguish semi-flat constructions, singularities, and proved geometric/algebraic results."
+        }
+      ],
+      "exercises": [
+        "On a flat rectangular torus, perform dualization in a single circle direction, check the exchange of momentum and winding, and discuss the corresponding interchange of geometric moduli.",
+        "In a simple local Abelian dualization model, write a first-order action with auxiliary one-form and Lagrange multiplier. Integrate out either variable classically and identify the mutually dual kinetic terms.",
+        "Derive the CP¹ mirror superpotential shape W=z+q/z from the two charged fields and the multiplicative constraint on their dual variables; compute its critical points and critical values.",
+        "Explain why the flat-torus example is precise but insufficient as a proof of compact Calabi–Yau mirror symmetry in higher dimension; identify singular fibers and disk instantons as obstructions to a naive semi-flat global construction."
+      ],
+      "checkpoint": "Present one complete simple duality example, explain the Hori–Vafa and SYZ philosophies, and identify the exact mathematical theorem needed to support any enumerative or categorical claim.",
+      "rigor": "Elementary duality checks for the compact free boson and explicit algebraic ring comparisons are tractable. Interacting GLSM duality, worldsheet instanton derivations and global SYZ fibrations have distinct conjectural and proven domains; a physics proof is not interchangeable with Givental's rigorous curve-count theorem or an HMS equivalence.",
+      "roadmapStages": [
+        4,
+        6,
+        7,
+        8
+      ],
+      "roadmapLink": "Read alongside stages 7–8, then revisit the quintic theorem in stage 4 with a clearer account of the source of its predictions."
+    }
+  ],
+  "prerequisiteMap": [
+    {
+      "stage": 1,
+      "title": "Calabi–Yau geometry and the mirror puzzle",
+      "physicsModules": [
+        2,
+        4,
+        6
+      ],
+      "guidance": "Stage 1 can begin immediately. The supersymmetric ground-state and sigma-model interpretations become clearer later."
+    },
+    {
+      "stage": 2,
+      "title": "The B-model through coherent sheaves and derived geometry",
+      "physicsModules": [
+        7
+      ],
+      "guidance": "Learn the derived sheaf tools first; the physical B-brane interpretation provides motivation rather than an abstract category-theory detour."
+    },
+    {
+      "stage": 3,
+      "title": "The symplectic side: geometry before Floer theory",
+      "physicsModules": [
+        1,
+        2
+      ],
+      "guidance": "Follow classical mechanics concurrently with the mathematical symplectic refresher."
+    },
+    {
+      "stage": 4,
+      "title": "Closed-string mirror symmetry: quantum cohomology and the quintic",
+      "physicsModules": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "guidance": "The A/B topological twists explain why curve counts and periods are the corresponding structures."
+    },
+    {
+      "stage": 5,
+      "title": "Lagrangian Floer theory and Fukaya categories",
+      "physicsModules": [
+        1,
+        4,
+        7
+      ],
+      "guidance": "Use the progression from de Rham supersymmetry to Morse theory for the energy and differential intuition. The actual Floer analysis remains mathematical."
+    },
+    {
+      "stage": 6,
+      "title": "Homological mirror symmetry in dimension one",
+      "physicsModules": [
+        5,
+        7,
+        8
+      ],
+      "guidance": "Toroidal duality and the brane picture work especially concretely in the elliptic-curve example."
+    },
+    {
+      "stage": 7,
+      "title": "SYZ: geometric mirror construction and degeneration",
+      "physicsModules": [
+        5,
+        6,
+        8
+      ],
+      "guidance": "Understand circle/torus dualization and corrections before interpreting higher-dimensional SYZ."
+    },
+    {
+      "stage": 8,
+      "title": "Research directions: toric mirrors, flops and beyond",
+      "physicsModules": [
+        6,
+        7,
+        8
+      ],
+      "guidance": "The GLSM phases and Landau–Ginzburg mirrors connect naturally to birational and toric geometry."
+    }
+  ],
+  "capstone": [
+    "Write a short geometry-centered exposition beginning with Hamiltonian phase space, moving to supersymmetric quantum mechanics and its de Rham index, then explaining worldsheet sigma models and topological twisting.",
+    "Include explicit computations of a supersymmetric index on a compact manifold, compact-boson momentum–winding exchange, and the CP¹ quantum cohomology/Jacobian ring comparison.",
+    "Compare four layers of mirror symmetry: superconformal duality (physical), A/B topological amplitudes, enumerative mirror theorems, and homological mirror symmetry. State one verified result and its precise assumptions at each mathematical layer.",
+    "For a second project, trace the quintic or elliptic-curve example from its physics prediction to an actual proved mathematical statement; label every heuristic or technically unresolved step."
+  ],
+  "fastTrack": "If time is limited, prioritize Arnold/Tong mechanics review, Hall quantum mechanics basics, Hori Chapters 8–10, Tong supersymmetric mechanics, Hori Chapters 11–13, Chapter 16, and Chapter 20. Read all eight modules' checkpoints and attempt at least one exercise per module; add the full QFT, CFT and brane sources when a question actually requires them."
+}

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A personal geometry library and mathematical roadmap into mirror symmetry.">
 <title>The Geometry Reading Room</title>
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -52,16 +52,45 @@
   </section>
 </section>
 <section id="roadmap-view" class="view" hidden>
-  <div class="road-hero"><div class="kicker">A GUIDED STUDY PATH</div><h1>Mirror symmetry<span class="title-period">.</span></h1><p id="road-intro"></p><div class="road-stat"><strong id="road-completion">0 of 0 stages</strong><div class="progress-track"><div id="road-progress"></div></div></div></div>
-  <div class="road-body">
+  <div class="road-hero">
+    <div class="kicker">A GUIDED STUDY PATH</div>
+    <h1>Mirror symmetry<span class="title-period">.</span></h1>
+    <nav class="road-tabs" aria-label="Mirror symmetry tracks">
+      <button id="math-tab" data-view="roadmap" type="button" class="active" aria-current="page">Mathematical roadmap</button>
+      <button id="physics-tab" data-view="physics" type="button">Physics for mathematicians</button>
+    </nav>
+    <p id="road-intro"></p>
+    <div id="math-hero-actions">
+      <div class="road-stat"><strong id="road-completion">0 of 8 stages</strong><div class="progress-track"><div id="road-progress"></div></div></div>
+      <div class="hero-actions"><a class="primary" id="full-workbook" href="mirror-symmetry-exercises.pdf" target="_blank" rel="noopener noreferrer">Open exercise workbook (PDF)</a><span id="workbook-summary" class="muted"></span></div>
+    </div>
+    <div id="physics-hero-actions" hidden><div class="road-stat"><strong id="physics-completion">0 of 8 modules</strong><div class="progress-track"><div id="physics-progress"></div></div></div></div>
+  </div>
+  <div class="road-body" id="math-roadmap">
     <div class="road-grid"><div><div id="assumptions" class="callout"></div><h2>Study sequence</h2><p class="muted">Treat durations as estimates, not deadlines. Use the checkpoints to decide when to move on.</p><div id="phases"></div><div class="callout" id="capstone"></div></div><aside class="road-aside"><div class="callout" id="diagnostics"></div><div class="callout" id="routes"></div></aside></div>
+  </div>
+  <div class="road-body" id="physics-roadmap" hidden>
+    <div class="road-grid">
+      <div>
+        <div id="physics-start" class="callout"></div>
+        <h2>Physics study sequence</h2>
+        <p class="muted">Follow the modules in order, or use the stage connections to follow the mathematical roadmap in parallel.</p>
+        <div id="physics-modules"></div>
+        <div id="physics-capstone" class="callout"></div>
+      </div>
+      <aside class="road-aside">
+        <div id="physics-anchor" class="callout"></div>
+        <div id="physics-fast" class="callout"></div>
+        <div id="physics-map" class="callout"></div>
+      </aside>
+    </div>
   </div>
 </section>
 <footer><span>Geometry Reading Room</span><span>Links point to source records. Reading levels are editorial estimates. Progress is stored in this browser.</span></footer>
 </main>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
