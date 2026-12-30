@@ -1,0 +1,255 @@
+{
+  "Smooth topology and global invariants": [
+    "Whitney embedding and transversality",
+    "Sard’s theorem and the regular-value theorem",
+    "Morse lemma and handle attachment",
+    "Poincaré-Hopf and Poincaré duality",
+    "de Rham theorem",
+    "Chern-Weil theory",
+    "Gauss-Bonnet-Chern",
+    "Atiyah-Singer index theorem",
+    "Smale’s h-cobordism theorem"
+  ],
+  "Local Riemannian geometry and geodesics": [
+    "Levi-Civita connection and Koszul formula",
+    "Geodesic initial-value theorem and normal coordinates",
+    "Gauss lemma, tubular neighborhoods and convexity",
+    "Hopf-Rinow",
+    "Algebraic curvature and the Bianchi identities",
+    "First and second variation of energy",
+    "Jacobi equation and conjugate points",
+    "Morse index theorem for geodesics",
+    "Cut locus and Klingenberg’s injectivity-radius lemma",
+    "Lyusternik-Fet"
+  ],
+  "Isometries, holonomy and local-to-global rigidity": [
+    "Myers-Steenrod",
+    "First-jet determination and maximal symmetry",
+    "Proper actions and the slice theorem",
+    "Fixed loci and homogeneous metrics",
+    "Killing fields and Nomizu extension",
+    "Bochner’s finiteness theorem for isometries",
+    "Generic absence of isometries",
+    "Cartan-Ambrose-Hicks and Killing-Hopf",
+    "Ambrose-Singer and the holonomy principle",
+    "de Rham decomposition",
+    "Berger-Simons holonomy"
+  ],
+  "Curvature comparison and topological rigidity": [
+    "Rauch, Hessian and Laplacian comparison",
+    "Bishop-Gromov",
+    "Bonnet-Myers and Cheng maximal-diameter rigidity",
+    "Toponogov",
+    "Cartan-Hadamard and Cartan’s fixed-point theorem",
+    "Synge and Preissmann",
+    "Frankel intersection theorem",
+    "Cheeger-Gromoll splitting and soul theorems",
+    "Quarter-pinched sphere theorems"
+  ],
+  "Elliptic methods, Hodge theory and spectra": [
+    "Elliptic regularity and Fredholm theory",
+    "Maximum principles, Harnack and Moser iteration",
+    "Hodge theorem and orthogonal decomposition",
+    "Weitzenböck and Bochner vanishing",
+    "Lichnerowicz-Obata",
+    "Spectral theorem, heat kernel and Weyl law",
+    "Li-Yau and Cheng-Yau gradient estimates",
+    "Uniformization",
+    "Eells-Sampson"
+  ],
+  "Compactness, collapse and singular limits": [
+    "Gromov-Hausdorff compactness",
+    "Injectivity-radius estimates",
+    "Cheeger finiteness",
+    "Cheeger-Gromov compactness",
+    "Harmonic coordinates and the Einstein equation",
+    "Cheeger-Fukaya-Gromov collapse",
+    "Cheeger-Colding theory",
+    "Cheeger-Naber codimension-four theorem",
+    "Lott-Sturm-Villani and the RCD framework"
+  ],
+  "Einstein metrics, scalar curvature and gauge theory": [
+    "Einstein metrics and the contracted Bianchi identity",
+    "Yamabe theorem",
+    "Schrödinger-Lichnerowicz and scalar-curvature obstructions",
+    "Gromov-Lawson and Schoen-Yau surgery",
+    "Positive mass theorem",
+    "Uhlenbeck gauge and compactness",
+    "Donaldson diagonalization",
+    "Seiberg-Witten and Taubes"
+  ],
+  "Ricci flow": [
+    "Hamilton-DeTurck short-time theory",
+    "Evolution, scaling and singular-time criterion",
+    "Tensor maximum principles",
+    "Shi estimates",
+    "Hamilton compactness",
+    "Hamilton’s Harnack, pinching and convergence",
+    "Perelman’s entropy and reduced volume",
+    "Perelman’s no local collapsing and canonical neighborhoods",
+    "Surface Ricci flow and geometrization"
+  ],
+  "Minimal submanifolds and geometric measure theory": [
+    "Gauss-Codazzi-Ricci equations",
+    "First and second variation of area",
+    "Monotonicity and blow-ups",
+    "Federer-Fleming compactness and Plateau’s problem",
+    "Allard regularity",
+    "Simons and Schoen-Simon regularity",
+    "Bernstein theorem and the critical dimension",
+    "Almgren-Pitts min-max theory",
+    "Weyl law for the volume spectrum",
+    "Song’s existence theorem"
+  ],
+  "Extrinsic flows and calibrated geometry": [
+    "Huisken monotonicity",
+    "Huisken convex convergence and Huisken-Sinestrari surgery",
+    "Brakke flow and White local regularity",
+    "Alexandrov’s constant-mean-curvature theorem",
+    "Willmore theorem of Marques-Neves",
+    "Harvey-Lawson calibration theorem",
+    "Special Lagrangian graph equation and Yuan rigidity",
+    "McLean deformation theorem"
+  ],
+  "Symplectic geometry and rigidity": [
+    "Darboux theorem and Moser stability",
+    "Weinstein neighborhood theorem",
+    "Marsden-Weinstein reduction",
+    "Atiyah-Guillemin-Sternberg and Delzant",
+    "Gromov non-squeezing",
+    "Gromov compactness",
+    "Hamiltonian Floer homology and the Arnold bound",
+    "Gromov-Witten invariants",
+    "Donaldson’s symplectic hypersurfaces"
+  ],
+  "Flexibility, contact geometry and low regularity": [
+    "Smale-Hirsch immersion theorem",
+    "Gromov’s h-principle",
+    "Nash smooth embedding and Nash-Kuiper",
+    "Gray stability and the contact Darboux theorem",
+    "Borman-Eliashberg-Murphy",
+    "Weinstein conjecture in dimension three",
+    "Giroux correspondence in dimension three"
+  ],
+  "Kähler geometry and Hodge theory": [
+    "Kähler conditions, potentials and coordinates",
+    "Kähler curvature and the Ricci form",
+    "Kähler identities and equality of Laplacians",
+    "Hodge decomposition and symmetry",
+    "The ∂∂̄-lemma and Kähler stability",
+    "Hard Lefschetz and primitive decomposition",
+    "Serre duality",
+    "Bochner-Kodaira-Nakano identity",
+    "Hörmander L² estimates"
+  ],
+  "Complex geometry, positivity and surfaces": [
+    "Chern connection and Poincaré-Lelong",
+    "Lefschetz (1,1) and Kodaira embedding",
+    "Kodaira and Kodaira-Akizuki-Nakano vanishing",
+    "Adjunction and Hirzebruch-Riemann-Roch",
+    "Demailly-Păun characterization",
+    "Blowups, Castelnuovo contraction and surface classification",
+    "K3 genus-one fibrations",
+    "Torelli for K3 surfaces"
+  ],
+  "Canonical Kähler metrics and holomorphic bundles": [
+    "Yau’s solution of the Calabi conjecture",
+    "Monge-Ampère proof architecture and Schwarz lemmas",
+    "Aubin-Yau negative Kähler-Einstein theorem",
+    "Matsushima, Futaki and Fano Kähler-Einstein existence",
+    "Extremal and constant-scalar-curvature Kähler metrics",
+    "Donaldson-Uhlenbeck-Yau",
+    "Kähler-Ricci flow"
+  ],
+  "Special holonomy, Calabi-Yau limits and SYZ": [
+    "Beauville-Bogomolov decomposition",
+    "Hyperkähler rotation",
+    "Torsion-free G₂ and Spin(7) structures",
+    "Schmid’s nilpotent orbit theorem and large complex structure",
+    "Gross-Wilson and collapsing Calabi-Yau metrics",
+    "Strominger-Yau-Zaslow proposal"
+  ],
+  "Early mirror symmetry and mirror theorems": [
+    "Greene-Plesser mirror construction",
+    "Candelas-de la Ossa-Green-Parkes quintic calculation",
+    "Batyrev’s toric mirror construction",
+    "Givental and Lian-Liu-Yau mirror theorems",
+    "Kontsevich’s homological mirror symmetry"
+  ],
+  "Spin geometry and index theory": [
+    "Spin and spin-c structures",
+    "Atiyah-Singer for geometric operators",
+    "Signature and Dolbeault index",
+    "Local index theorem and heat supertrace",
+    "Atiyah-Singer families index theorem",
+    "Atiyah-Patodi-Singer boundary index theorem",
+    "Spectral flow-index correspondence",
+    "Real index and scalar curvature",
+    "Rokhlin and four-dimensional spin topology"
+  ],
+  "Classical knot theory and surgery": [
+    "Reidemeister theorem",
+    "Seifert surfaces and the Alexander polynomial",
+    "Jones polynomial and the skein relation",
+    "Gordon-Luecke knot complement theorem",
+    "Lickorish-Wallace surgery theorem",
+    "Kirby calculus",
+    "Gabai’s Property R and Kronheimer-Mrowka’s Property P"
+  ],
+  "Three-manifolds, Heegaard Floer and categorification": [
+    "Heegaard splittings and Reidemeister-Singer",
+    "Prime decomposition, JSJ and geometrization",
+    "Thurston’s hyperbolic Dehn filling",
+    "Agol’s virtual Haken and virtual fibering results",
+    "Ozsváth-Szabó Heegaard Floer homology",
+    "Heegaard Floer surgery and Thurston norm",
+    "Knot Floer homology and its detection theorems",
+    "Khovanov homology"
+  ],
+  "Negative curvature, metric spaces and geometric groups": [
+    "Cartan-Hadamard in metric geometry",
+    "Švarc-Milnor and the Morse lemma",
+    "Gromov’s polynomial growth theorem",
+    "Mostow-Prasad rigidity",
+    "Margulis lemma and thick-thin decomposition",
+    "Flat torus theorem",
+    "Alexandrov spaces and Perelman stability",
+    "Thurston classification of surface mapping classes"
+  ],
+  "Convex, discrete and metric geometry": [
+    "Separation, polarity and Carathéodory",
+    "Helly theorem",
+    "Brunn-Minkowski and the isoperimetric inequality",
+    "John’s ellipsoid theorem",
+    "Minkowski convex body theorem",
+    "Pick and Ehrhart",
+    "Reflexive polytopes and toric duality"
+  ],
+  "Geometric dynamics": [
+    "Anosov geodesic flow",
+    "Poincaré recurrence and Birkhoff",
+    "Katok entropy and marked-length rigidity",
+    "Rademacher and metric differentiation",
+    "Anosov structural stability",
+    "KAM persistence"
+  ],
+  "Lorentzian geometry and general relativity": [
+    "Einstein constraints and maximal Cauchy development",
+    "Raychaudhuri focusing and the Penrose theorem",
+    "Hawking-Penrose singularity theorem",
+    "Lorentzian splitting theorem",
+    "Schoen-Yau and Witten positive mass",
+    "Riemannian Penrose inequality",
+    "Nonlinear stability of Minkowski space"
+  ],
+  "Algebraic geometry and moduli": [
+    "Bertini and generic smoothness",
+    "Grauert direct image and GAGA",
+    "Hironaka resolution and normal crossings",
+    "Stable reduction of curves",
+    "Grothendieck-Riemann-Roch",
+    "Weil’s theorem for curves and Hasse’s elliptic bound",
+    "Mumford’s geometric invariant theory",
+    "Kempf-Ness"
+  ]
+}

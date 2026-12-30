@@ -6,8 +6,11 @@ let savedData={bookmarks:{},statuses:{},phases:{},theme:"light"};
 try{const previous=JSON.parse(localStorage.getItem(key)||"null");if(previous&&typeof previous==="object")savedData={...savedData,...previous}}catch{}
 function persist(){try{localStorage.setItem(key,JSON.stringify(savedData));}catch{}}
 const fields={topic:$("#topic-filter"),type:$("#type-filter"),level:$("#level-filter"),status:$("#status-filter"),sort:$("#sort"),search:$("#search")};
-const topics=[...new Set(papers.map(p=>p.topic))].sort((a,b)=>a.localeCompare(b));
-const formats=[...new Set(papers.map(p=>p.type))].sort();
+const topics=[...new Set(papers.map(p=>p.topic))];
+const topicMeta=window.TOPIC_META||{};
+const isResearch=p=>p.type==="Research";
+const openTopics=new Set([topics[0]]);
+const formats=["Expository","Research","Book","Survey","Lecture notes"].filter(x=>x==="Expository"||papers.some(p=>p.type===x));
 const state={view:"library",limit:24};
 const NS="http://www.w3.org/2000/svg";
 function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined&&text!==null)x.textContent=text;return x}
@@ -21,7 +24,7 @@ function status(p){return savedData.statuses[p.id]||"unread"}
 function bookmarked(p){return !!savedData.bookmarks[p.id]}
 function updateCounts(){
  $("#paper-count").textContent=papers.length;$("#topic-count").textContent=topics.length;
- $("#survey-count").textContent=papers.filter(p=>["Survey","Lecture notes","Book"].includes(p.type)).length;
+ $("#survey-count").textContent=papers.filter(p=>!isResearch(p)).length;
  const read=papers.filter(p=>status(p)==="read").length;
  $("#read-total").textContent=read;$("#library-progress").style.width=(100*read/papers.length)+"%";
  $("#nav-total").textContent=papers.length;$("#nav-saved").textContent=papers.filter(bookmarked).length;
@@ -33,30 +36,56 @@ function bookmarkIcon(){const svg=document.createElementNS(NS,"svg");svg.setAttr
 function toggleBookmark(p){savedData.bookmarks[p.id]=!bookmarked(p);persist();updateCounts();render();toast(bookmarked(p)?"Added to your reading list":"Removed from reading list")}
 function cycleStatus(p){savedData.statuses[p.id]=({unread:"reading",reading:"read",read:"unread"})[status(p)];persist();updateCounts();render();toast({unread:"Marked unread",reading:"Marked as reading",read:"Marked as read"}[status(p)])}
 function paperCard(p){
- const card=el("article","paper-card");const meta=el("div","paper-meta");meta.append(el("span","tag",p.topic),el("span","level-tag",p.type),el("span","level-tag",p.level));
+ const card=el("article","paper-card");const meta=el("div","paper-meta");meta.append(el("span","tag",p.type),el("span","level-tag",p.level));
  if(p.year)meta.append(el("span","paper-year",p.year));card.append(meta);
  const h=el("h3");h.append(link(p.title,p.url));card.append(h);
- if(p.authors)card.append(el("p","authors",p.authors));card.append(el("p","paper-note",p.note));
+ card.append(el("p","authors",p.authors));card.append(el("p","paper-note",p.note));
  const row=el("div","paper-bottom");
- row.append(link(p.url.includes("arxiv.org")?"arXiv record ↗":"Source ↗",p.url,"paper-link"));
+ row.append(link(p.url.includes("arxiv.org")?"arXiv record ↗":p.type==="Book"?"Book / publisher ↗":p.type==="Research"?"Original paper ↗":"Source ↗",p.url,"paper-link"));
  if(p.url.includes("arxiv.org/abs/"))row.append(link("PDF ↗",p.url.replace("/abs/","/pdf/"),"paper-link"));
  const sb=button({unread:"Unread",reading:"Reading",read:"✓ Read"}[status(p)],"status-btn",()=>cycleStatus(p));sb.dataset.status=status(p);sb.title="Click to change reading status";sb.setAttribute("aria-label","Reading status: "+status(p)+". Click to change.");row.append(sb);
  const bb=button("","bookmark",()=>toggleBookmark(p));bb.append(bookmarkIcon());bb.setAttribute("aria-pressed",bookmarked(p));bb.setAttribute("aria-label",bookmarked(p)?"Remove bookmark":"Bookmark paper");bb.title=bookmarked(p)?"Remove bookmark":"Bookmark";row.append(bb);card.append(row);return card;
 }
 function filterPapers(){const q=fields.search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let a=papers.filter(p=>{
  const t=[p.title,p.authors,p.topic,p.note,p.type,p.year,p.id].join(" ").toLowerCase();
- return (state.view!=="saved"||bookmarked(p))&&q.every(w=>t.includes(w))&&(!fields.topic.value||p.topic===fields.topic.value)&&(!fields.type.value||p.type===fields.type.value)&&(!fields.level.value||p.level===fields.level.value)&&(!fields.status.value||(fields.status.value==="saved"?bookmarked(p):status(p)===fields.status.value))
+ return (state.view!=="saved"||bookmarked(p))&&q.every(w=>t.includes(w))&&(!fields.topic.value||p.topic===fields.topic.value)&&(!fields.type.value||(fields.type.value==="Expository"?!isResearch(p):p.type===fields.type.value))&&(!fields.level.value||p.level===fields.level.value)&&(!fields.status.value||(fields.status.value==="saved"?bookmarked(p):status(p)===fields.status.value))
 });
  if(fields.sort.value==="newest")a.sort((a,b)=>(b.year||0)-(a.year||0));if(fields.sort.value==="oldest")a.sort((a,b)=>(a.year||9999)-(b.year||9999));if(fields.sort.value==="title")a.sort((a,b)=>a.title.localeCompare(b.title));
- if(fields.sort.value==="curated"&&!fields.topic.value&&!q.length){
-  const order=["Kähler geometry","Riemannian geometry","Symplectic geometry","Birational geometry","Geometric topology","Calabi–Yau & hyperkähler","Complex analysis","Geometric analysis","Holomorphic fibrations","Hodge theory","Algebraic geometry","Foliations","Geometric group theory","Mirror symmetry","PDE & analysis"];
-  const groups=order.map(t=>a.filter(p=>p.topic===t).sort((x,y)=>Number(["Survey","Lecture notes","Book"].includes(y.type))-Number(["Survey","Lecture notes","Book"].includes(x.type))));
-  const rest=a.filter(p=>!order.includes(p.topic));const mixed=[];for(let i=0;i<Math.max(0,...groups.map(g=>g.length));i++)for(const g of groups)if(g[i])mixed.push(g[i]);a=mixed.concat(rest);
- }return a
+ return a
+}
+function sectionFor(title,items,kind){
+ const section=el("section","reading-section "+kind);
+ const head=el("div","reading-section-head");
+ head.append(el("h3","reading-section-title",title),el("span","reading-section-count",items.length+" readings"));
+ section.append(head);
+ if(items.length){
+  const grid=el("div","topic-card-grid");grid.append(...items.map(paperCard));section.append(grid);
+ }else section.append(el("p","no-section","No matching readings in this section."));
+ return section
 }
 function render(){
- let a=filterPapers();$("#result-count").textContent=a.length+" "+(a.length===1?"reading":"readings")+" found"+(a.length>state.limit?" · showing "+state.limit:"");
- $("#paper-list").replaceChildren(...a.slice(0,state.limit).map(paperCard));$("#empty").hidden=!!a.length;$("#more").hidden=a.length<=state.limit;
+ let a=filterPapers();const chosen=fields.topic.value;
+ $("#result-count").textContent=a.length+" "+(a.length===1?"reading":"readings")+" found · "+new Set(a.map(p=>p.topic)).size+(new Set(a.map(p=>p.topic)).size===1?" topic":" topics");
+ const root=$("#paper-list");root.replaceChildren();
+ const filtered=!!(fields.search.value.trim()||fields.type.value||fields.status.value||fields.level.value||state.view==="saved");
+ for(const t of topics){
+  const group=a.filter(p=>p.topic===t);if(!group.length)continue;
+  const expo=group.filter(p=>!isResearch(p)), research=group.filter(isResearch);
+  const block=el("details","topic-block");
+  block.open=!!chosen||filtered||openTopics.has(t);
+  const summary=el("summary","topic-title");
+  const title=el("div","topic-heading");title.append(el("h2","",t),el("p","topic-tally",expo.length+" expository · "+research.length+" research"));
+  summary.append(title,el("span","topic-chevron","›"));block.append(summary);
+  const body=el("div","topic-body");
+  const themes=topicMeta[t];
+  if(themes?.length){const concepts=el("details","topic-concepts");const cs=el("summary","","Theorems and concepts");concepts.append(cs,el("p","",themes.join(" · ")));body.append(concepts)}
+  const expoSection=sectionFor("Expository readings",expo,"expository"), researchSection=sectionFor("Research papers",research,"research");
+  const jumps=el("div","section-jumps");jumps.append(button("Expository readings · "+expo.length,"section-jump",()=>expoSection.scrollIntoView({behavior:"smooth"})),button("Research papers · "+research.length,"section-jump",()=>researchSection.scrollIntoView({behavior:"smooth"})));
+  body.append(jumps,expoSection,researchSection);
+  block.append(body);root.append(block);
+  block.addEventListener("toggle",()=>{if(block.open)openTopics.add(t);else openTopics.delete(t)});
+ }
+ $("#empty").hidden=!!a.length;$("#more").hidden=true;
  $$("#side-topics button").forEach(b=>b.classList.toggle("active",state.view!=="roadmap"&&fields.topic.value===b.dataset.topic))
 }
 function resetFilters(){for(const [k,v] of Object.entries(fields))v.value=k==="sort"?"curated":"";state.limit=24;render()}
@@ -68,7 +97,7 @@ function setView(view,reset=true){
  $$(".navigation button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
  $("#library-title").replaceChildren(...(view==="saved"?[document.createTextNode("Your reading list"),el("span","title-period",".")]:[document.createTextNode("The Geometry"),el("br"),document.createTextNode("Reading Room"),el("span","title-period",".")]));
  $("#library-kicker").textContent=view==="saved"?"YOUR BOOKMARKED PAPERS":"A PERSONAL RESEARCH COLLECTION";
- $("#library-desc").textContent=view==="saved"?"Build a personal reading queue across topics. Bookmark any reading to return to it here.":"A curated library for wandering through mathematics: from complex and Kähler geometry to Riemannian geometry, topology, symplectic geometry, and a small selection of PDE.";
+ $("#library-desc").textContent=view==="saved"?"Build a personal reading queue across topics. Bookmark any reading to return to it here.":"Explore the theorem arsenal through standard textbooks and expositions, landmark original papers, and further research. Open a topic to see both reading sections.";
  $("#catalog-title").textContent=view==="saved"?"Your saved readings":"Explore the collection";
  $("#feature").hidden=true;$(".sidebar").classList.remove("open");
  if(reset)resetFilters();else render();
@@ -85,7 +114,7 @@ $("#surprise").addEventListener("click",()=>{
  const prev=$("#feature").dataset.id;const fresh=a.filter(p=>p.id!==prev);if(fresh.length)a=fresh;
  const unread=a.filter(p=>status(p)!=="read");if(unread.length)a=unread;const p=a[Math.floor(Math.random()*a.length)];
  const f=$("#feature");f.dataset.id=p.id;f.replaceChildren();
- const top=el("div","feature-top");top.append(el("span","",p.topic+" · "+p.type),button("×","",()=>f.hidden=true));f.append(top,el("h3","",p.title),el("p","",p.note));
+ const top=el("div","feature-top");top.append(el("span","",p.topic+" · "+p.type),button("×","",()=>f.hidden=true));f.append(top,el("h3","",p.title),el("p","authors",p.authors),el("p","",p.note));
  const actions=el("div","hero-actions");actions.append(link("Open paper ↗",p.url,"primary"),button(bookmarked(p)?"Bookmarked":"Save to reading list","secondary",()=>{toggleBookmark(p);actions.lastChild.textContent=bookmarked(p)?"Bookmarked":"Save to reading list"}));f.append(actions);f.hidden=false;f.scrollIntoView({block:"nearest",behavior:"smooth"})
 });
 function h4(t){return el("h4","",t)}
@@ -100,7 +129,7 @@ plan.phases.forEach((p,i)=>{
  const d=el("details","phase");d.open=i===0;
  const s=el("summary");const tx=el("div");tx.append(el("h3","",p.title),el("div","phase-duration",p.duration+" · "+p.readings.length+" readings"));const n=el("span","phase-num",savedData.phases[i]?"✓":i+1);s.append(n,tx,el("span","phase-chevron","›"));d.append(s);
  const c=el("div","phase-content");c.append(h4("Goal"),el("p","",p.goal),h4("Topics"),list(p.topics),h4("Readings"));
- for(const r of p.readings){const item=el("div","reading-item");item.append(link(r.title,r.url));if(r.authors)item.append(el("small","",r.authors));item.append(el("p","",r.assignment));c.append(item)}
+ for(const r of p.readings){const item=el("div","reading-item");item.append(link(r.title,r.url));item.append(el("small","",r.authors));item.append(el("p","",r.assignment));c.append(item)}
  c.append(h4("Exercises"),list(p.exercises),h4("Checkpoint"),el("p","",p.checkpoint));
  const lbl=el("label","phase-check");const cb=el("input");cb.type="checkbox";cb.checked=!!savedData.phases[i];lbl.append(cb,document.createTextNode("Mark this stage complete"));cb.addEventListener("change",()=>{savedData.phases[i]=cb.checked;n.textContent=cb.checked?"✓":i+1;persist();updateCounts()});c.append(lbl);d.append(c);$("#phases").append(d)
 });

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A personal geometry library and mathematical roadmap into mirror symmetry.">
 <title>The Geometry Reading Room</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -19,7 +19,7 @@
     <button data-view="roadmap"><svg viewBox="0 0 24 24"><path d="M3 19l6-11 5 6 7-10M17 4h4v4"/></svg> Mirror symmetry</button>
   </nav>
   <div class="sidebar-divider"></div>
-  <div class="side-label">Explore by field</div>
+  <div class="side-label">Theorem arsenal topics</div>
   <div id="side-topics" class="side-topics"></div>
   <div class="sidebar-foot"><div class="side-label">Your progress</div><div class="side-progress"><span id="read-total">0</span> papers read</div><div class="progress-track"><div id="library-progress"></div></div><button class="quiet-button" id="export-progress">Export reading progress</button><label for="progress-import" class="quiet-button import-label">Import reading progress</label><input id="progress-import" type="file" accept=".json,application/json" hidden></div>
 </aside>
@@ -30,19 +30,19 @@
     <div>
       <div class="kicker" id="library-kicker">A PERSONAL RESEARCH COLLECTION</div>
       <h1 id="library-title">The Geometry<br>Reading Room<span class="title-period">.</span></h1>
-      <p id="library-desc">A curated library for wandering through mathematics: from complex and Kähler geometry to Riemannian geometry, topology, symplectic geometry, and a small selection of PDE.</p>
+      <p id="library-desc">Explore the theorem arsenal through standard textbooks and expositions, landmark original papers, and further research. Open a topic to see both reading sections.</p>
       <div class="hero-actions"><button class="primary" id="surprise">✦ &nbsp; Surprise me</button><button class="secondary" data-view="roadmap">Explore mirror symmetry</button></div>
     </div>
-    <div class="hero-stats" aria-label="Collection statistics"><div><strong id="paper-count">—</strong><span>Readings</span></div><div><strong id="topic-count">—</strong><span>Fields</span></div><div><strong id="survey-count">—</strong><span>Expositions</span></div></div>
+    <div class="hero-stats" aria-label="Collection statistics"><div><strong id="paper-count">—</strong><span>Readings</span></div><div><strong id="topic-count">—</strong><span>Topics</span></div><div><strong id="survey-count">—</strong><span>Expositions</span></div></div>
   </div>
   <div id="feature" class="featured" hidden></div>
   <section class="catalog">
     <div class="section-head"><div><h2 id="catalog-title">Explore the collection</h2><p id="result-count" aria-live="polite"></p></div><button class="text-button" id="clear-filters">Clear filters</button></div>
     <label class="search-wrap"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" placeholder="Search titles, authors, concepts…" aria-label="Search papers"><span id="search-shortcut">/</span></label>
     <div class="filters">
-      <label><span>Field</span><select id="topic-filter"><option value="">All fields</option></select></label>
+      <label><span>Topic</span><select id="topic-filter"><option value="">All topics</option></select></label>
       <label><span>Format</span><select id="type-filter"><option value="">All formats</option></select></label>
-      <label><span>Level</span><select id="level-filter"><option value="">All levels</option><option>Entry</option><option>Intermediate</option><option>Advanced</option></select></label>
+      <label><span>Level</span><select id="level-filter"><option value="">All levels</option><option>Introductory</option><option>Intermediate</option><option>Advanced</option></select></label>
       <label><span>Status</span><select id="status-filter"><option value="">All</option><option value="unread">Unread</option><option value="reading">Reading</option><option value="read">Read</option><option value="saved">Bookmarked</option></select></label>
       <label><span>Sort by</span><select id="sort"><option value="curated">Curated order</option><option value="newest">Most recent</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></label>
     </div>
@@ -61,7 +61,7 @@
 </main>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

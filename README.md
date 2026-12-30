@@ -1,6 +1,6 @@
 # The Geometry Reading Room
 
-A static, dependency-free reading library with 208 linked readings across 15 mathematical fields and an eight-stage, geometry-first mirror symmetry roadmap. The main collection combines research papers, expositions, and lecture notes with roadmap resources (including a book). The curated list includes a deliberately small non-geometric PDE section, with nonlinear waves, dispersion, Tataru's work, Euler and Navier–Stokes.
+A static, dependency-free geometry reading library organized around the 25 chapters of *A Geometer’s Theorem Arsenal*, with an eight-stage, geometry-first mirror symmetry roadmap. Each broad topic has separate sections for expository readings (especially established textbooks and authoritative surveys) and research papers (especially landmark original work).
 
 ## Open locally
 
@@ -17,9 +17,10 @@ A personal GitHub Pages site ordinarily serves content publicly, even when its s
 
 ## Change the paper list or study plan
 
-- `papers.json`: add or edit individual items. Each item has a unique `id`, title, optional author/year, field, type, suggested level, external URL, and one-sentence note.
+- `papers.json`: add or edit individual items. Each item has a unique `id`, title, authors, year if known, topic, type, suggested level, external URL, and one-sentence note.
+- `topic-meta.json`: chapter topics and associated theorem keywords.
 - `mirror-plan.json`: edit the roadmap, reading assignments, exercises, and checkpoints.
 - After changes, run `python3 build-data.py` to regenerate `data.js` (only Python's standard library required).
 - `index.html`, `styles.css`, and `app.js`: site layout, theme, and interactivity.
 
-Authors/years are omitted where not confidently verified. Suggested reading levels are editorial judgments; recent research preprints are not necessarily peer-reviewed. The roadmap is paced at approximately 26–32 weeks at 6–8 hours per week, flexible according to background. All reading links are external, and the site stores no papers themselves.
+Every entry includes authors. Years refer to the original publication or linked preprint/edition as applicable. Suggested reading levels are editorial judgments; recent research preprints are not necessarily peer-reviewed. The roadmap is paced at approximately 26–32 weeks at 6–8 hours per week, flexible according to background. All reading links are external, and the site stores no papers themselves.
