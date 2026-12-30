@@ -1,0 +1,399 @@
+{
+  "intro": "A geometry-first route to mirror symmetry, designed for someone already comfortable with complex and Kähler geometry and now building the derived-category and symplectic/Floer tools. Spend approximately 26–32 weeks at 6–8 hours per week (or work through the checkpoints at your own pace). Begin with the geometric mirror phenomenon, develop both A- and B-models in parallel, then return to them through the elliptic curve, quintic, and SYZ examples. Category theory is a means to understand geometry here, not a separate course.",
+  "assumptions": [
+    "Comfortable with complex and Kähler geometry; use the first phase as a focused refresher rather than a full introductory course.",
+    "Currently learning derived categories and symplectic/Floer theory, so these receive additional time and concrete examples.",
+    "Prefer rigorous geometric and analytic arguments; distinguish conjectural geometric pictures from established theorems.",
+    "Interests in Hodge theory, holomorphic maps, birational operations, Calabi–Yau metrics, and the h-principle motivate the later examples and optional branches."
+  ],
+  "diagnostics": [
+    {
+      "question": "Can you derive the Hodge diamond of a smooth quintic using adjunction, the Lefschetz hyperplane theorem and deformation theory?",
+      "ifNo": "Work through Phase 1 without skipping; review sheaf cohomology, adjunction and the Kodaira–Spencer map."
+    },
+    {
+      "question": "Can you compute Ext groups from a locally free resolution and explain a quasi-isomorphism geometrically?",
+      "ifNo": "Take the full Phase 2 and reread the mapping-cone examples before HMS."
+    },
+    {
+      "question": "Can you explain why an almost complex structure compatible with a symplectic form yields a positive energy identity for J-holomorphic curves?",
+      "ifNo": "Do Phase 3 carefully, including Moser's argument and elementary Lagrangian examples."
+    },
+    {
+      "question": "Can you explain why compactification of pseudoholomorphic curves may involve bubbling, and why the square of a Floer differential vanishes in an unobstructed setting?",
+      "ifNo": "Do not skip Phase 5, and separate the compactness argument from transversality and orientations."
+    }
+  ],
+  "phases": [
+    {
+      "title": "Calabi–Yau geometry and the mirror puzzle",
+      "duration": "2 weeks",
+      "goal": "Exploit your Kähler background to formulate the mirror phenomenon precisely before learning new machinery.",
+      "topics": [
+        "Compact Kähler Calabi–Yau manifolds, Ricci-flat metrics and holomorphic volume forms",
+        "Kähler versus complex moduli; Kodaira–Spencer theory",
+        "Hodge numbers, period maps, Gauss–Manin connection and monodromy",
+        "Mirror Hodge diamonds, A/B-model intuition and large-complex-structure limits"
+      ],
+      "readings": [
+        {
+          "title": "Calabi-Yau manifolds and their degenerations",
+          "authors": "Valentino Tosatti",
+          "url": "https://arxiv.org/abs/1109.0579",
+          "assignment": "Read throughout; focus on degeneration of Ricci-flat metrics and why a fixed Kähler class matters."
+        },
+        {
+          "title": "An Introduction to Hodge Structures",
+          "authors": "Sara Angela Filippini, Helge Ruddat, Alan Thompson",
+          "url": "https://arxiv.org/abs/1412.8499",
+          "assignment": "Review pure Hodge structures, then read the period map and variation of Hodge structure discussion."
+        },
+        {
+          "title": "Mirror Symmetry",
+          "authors": "Kentaro Hori et al.",
+          "url": "https://www.claymath.org/resource/mirror-symmetry/",
+          "assignment": "Use this as a reference throughout; first sample the conceptual mathematical and physical opening."
+        }
+      ],
+      "exercises": [
+        "Use adjunction to show the canonical bundle of a smooth quintic hypersurface in projective four-space is trivial.",
+        "Compute its Hodge numbers h^(1,1)=1 and h^(2,1)=101; see how the latter relates to quintic deformations modulo projective changes of coordinates.",
+        "Draw the mirror Hodge diamond and explain what changes when the Kähler and complex deformation spaces interchange."
+      ],
+      "checkpoint": "Explain in your own words how a holomorphic volume form, the period map, and complexified Kähler classes enter the mirror conjecture."
+    },
+    {
+      "title": "The B-model through coherent sheaves and derived geometry",
+      "duration": "4–5 weeks",
+      "goal": "Make derived categories a usable geometric tool, centered on actual varieties, rather than spending weeks on abstract categorical formalism.",
+      "topics": [
+        "Coherent sheaves, line bundles, skyscraper sheaves and sheaf cohomology",
+        "Resolutions, complexes, quasi-isomorphisms and mapping cones",
+        "Derived functors, Ext, derived pullback and pushforward",
+        "Serre duality, perfect complexes, Fourier–Mukai kernels",
+        "Elliptic curves, projective space and flops as examples"
+      ],
+      "readings": [
+        {
+          "title": "Introduction to derived categories of coherent sheaves",
+          "authors": "Andreas Hochenegger",
+          "url": "https://arxiv.org/abs/1901.07305",
+          "assignment": "Core reading. Work through complexes, derived functors, and the geometric examples slowly."
+        },
+        {
+          "title": "Derived categories of sheaves: a skimming",
+          "authors": "Andrei Căldăraru",
+          "url": "https://arxiv.org/abs/math/0501094",
+          "assignment": "Read the geometric applications to projective spaces, Serre duality, and Fourier–Mukai equivalences."
+        },
+        {
+          "title": "Flops and derived categories",
+          "authors": "Tom Bridgeland",
+          "url": "https://arxiv.org/abs/math/0009053",
+          "assignment": "Optional preview: read introduction and theorem statements, connecting the result to the birational operations you've studied."
+        }
+      ],
+      "exercises": [
+        "Compute Hom and Ext¹ between the structure sheaf and skyscraper sheaf on a smooth elliptic curve using a local resolution.",
+        "Show the short exact sequence associated to an effective divisor yields a distinguished triangle.",
+        "Explain the integral-transform formula for a Fourier–Mukai functor and identify the kernel of the identity functor.",
+        "Compute Ext groups of line bundles on projective one-space, using the identity Extⁱ(L,M)=Hⁱ(L∨⊗M)."
+      ],
+      "checkpoint": "You can understand the meaning of DᵇCoh(X), why Ext groups are its graded morphisms, and what a geometric derived equivalence does."
+    },
+    {
+      "title": "The symplectic side: geometry before Floer theory",
+      "duration": "3–4 weeks",
+      "goal": "Develop the symplectic language needed to understand the A-model and the analytic foundations needed for pseudoholomorphic curves.",
+      "topics": [
+        "Darboux and Moser theorems, Hamiltonian flows and symplectic forms",
+        "Lagrangian submanifolds, cotangent bundles and exact symplectic geometry",
+        "Compatible almost complex structures, energy and pseudoholomorphic maps",
+        "Maslov index, areas and examples on surfaces",
+        "Gromov compactness, transversality and bubbling at the level of concepts"
+      ],
+      "readings": [
+        {
+          "title": "Lectures on Symplectic Geometry",
+          "authors": "Ana Cannas da Silva",
+          "url": "https://link.springer.com/book/10.1007/978-3-540-45330-7",
+          "assignment": "Read the local-form, Hamiltonian, Lagrangian and compatible-structure material; use as the main text."
+        },
+        {
+          "title": "Symplectic Geometry",
+          "authors": "Ana Cannas da Silva",
+          "url": "https://arxiv.org/abs/math/0505366",
+          "assignment": "Use this accessible overview as a quick companion to the text."
+        },
+        {
+          "title": "Monodromy invariants in symplectic topology",
+          "authors": "Denis Auroux",
+          "url": "https://arxiv.org/abs/math/0304113",
+          "assignment": "Optional geometric preview: read about Lefschetz fibrations, vanishing cycles and monodromy."
+        }
+      ],
+      "exercises": [
+        "Prove the graph of a one-form in T*Q is Lagrangian exactly when the one-form is closed; determine when the graph is exact.",
+        "Work through Moser's argument for a smooth cohomologous path of symplectic forms on a compact manifold.",
+        "For a compatible J, derive the area-energy identity for a J-holomorphic map and identify where positivity enters.",
+        "On the two-torus, draw Lagrangian circles of primitive slopes, calculate their intersection number, and compare algebraic and geometric intersections."
+      ],
+      "checkpoint": "Given an elementary symplectic manifold and a Lagrangian, you can compute basic geometric data and describe the analytic moduli problems that appear in Floer theory."
+    },
+    {
+      "title": "Closed-string mirror symmetry: quantum cohomology and the quintic",
+      "duration": "4–5 weeks",
+      "goal": "Understand the original enumerative prediction in a form that can be computed and proved.",
+      "topics": [
+        "Stable maps, expected dimensions and Gromov–Witten invariants",
+        "Quantum cup product, Novikov parameters, associativity and genus-zero invariants",
+        "The mirror quintic construction, periods and Picard–Fuchs differential equation",
+        "Mirror map, Yukawa coupling and genus-zero multiple-cover formula",
+        "I- and J-functions; the statement of the mirror theorem"
+      ],
+      "readings": [
+        {
+          "title": "Introduction to Gromov-Witten Theory",
+          "authors": "Simon Rose",
+          "url": "https://arxiv.org/abs/1407.1260",
+          "assignment": "Read throughout, focusing on stable maps, expected dimension and enumerative examples."
+        },
+        {
+          "title": "Notes on stable maps and quantum cohomology",
+          "authors": "William Fulton, Rahul Pandharipande",
+          "url": "https://arxiv.org/abs/alg-geom/9608011",
+          "assignment": "Use as rigorous background; work through moduli of maps, evaluation maps and quantum cohomology."
+        },
+        {
+          "title": "Lectures on Mirror Symmetry",
+          "authors": "S. Hosono, A. Klemm, S. Theisen",
+          "url": "https://arxiv.org/abs/hep-th/9403096",
+          "assignment": "Study Picard–Fuchs equations, period computations and mirror pairs. Focus on the mathematics, consulting the Clay book for physics."
+        },
+        {
+          "title": "The mirror formula for quintic threefolds",
+          "authors": "Alexander Givental",
+          "url": "https://arxiv.org/abs/math/9807070",
+          "assignment": "Read the statement and computational logic first; treat the full proof as an optional advanced project."
+        }
+      ],
+      "exercises": [
+        "Derive the expected complex dimension of the stable-map moduli space from Riemann–Roch and the marked-domain contribution.",
+        "Compute the small quantum cohomology of projective one-space, H⋆H=q, and compare it to ordinary cup product.",
+        "Using the fundamental period Σ (5d)!/(d!)⁵ zᵈ, check its Picard–Fuchs equation θ⁴−5z(5θ+1)(5θ+2)(5θ+3)(5θ+4) and compute the first several coefficients.",
+        "Use the mirror theorem formula or the Clay reference to trace why the predicted degree-one rational curve count on a generic quintic is 2875; distinguish integer curve-count invariants from raw rational GW invariants."
+      ],
+      "checkpoint": "Explain the A-model's quantum product and the B-model's period computation, including how a mirror map relates them. State what is proven by the mirror theorem and what isn't."
+    },
+    {
+      "title": "Lagrangian Floer theory and Fukaya categories",
+      "duration": "4–5 weeks",
+      "goal": "Understand the geometric origin of higher compositions via holomorphic strips and polygons, sufficiently to read elementary HMS proofs.",
+      "topics": [
+        "Floer cochain complex for transverse Lagrangians, strips and moduli spaces",
+        "Compactification and broken strips; hypotheses for ∂²=0",
+        "Action, Novikov coefficients, orientations, gradings and branes",
+        "Holomorphic triangles and polygon products; A∞ relations",
+        "Obstructions and bounding cochains; generation, twisted complexes, split-closure"
+      ],
+      "readings": [
+        {
+          "title": "A beginner’s introduction to Fukaya categories",
+          "authors": "Denis Auroux",
+          "url": "https://arxiv.org/abs/1301.7056",
+          "assignment": "Primary reading. Reconstruct the definitions and examples on surfaces; return to the category's geometric origin each time the algebra becomes abstract."
+        },
+        {
+          "title": "Lagrangian Floer theory, from geometry to algebra and back again",
+          "authors": "Denis Auroux",
+          "url": "https://arxiv.org/abs/2510.22476",
+          "assignment": "Optional later survey; read for motivation, global outcomes and family Floer geometry."
+        },
+        {
+          "title": "Towards Homological Mirror Symmetry",
+          "authors": "Alessandro Imparato",
+          "url": "https://arxiv.org/abs/2108.03931",
+          "assignment": "Consult for A∞-categories and their geometric realization when you need more technical detail."
+        }
+      ],
+      "exercises": [
+        "Write the Floer complex for two transverse essential circles on a flat torus; specify coefficients and explain the absence or presence of strips in your chosen configuration.",
+        "Draw the boundary of a one-dimensional moduli space of strips and identify the broken configurations underlying ∂²=0 under suitable compactness and obstruction hypotheses.",
+        "Draw a holomorphic quadrilateral and identify the boundary degenerations leading to associativity up to homotopy.",
+        "Explain, with a single concrete example, how a local system on a Lagrangian changes its Floer morphisms."
+      ],
+      "checkpoint": "State the definition of objects and cochain-level morphisms in a suitable Fukaya category; explain the geometric meaning of m₁, m₂ and m₃ and why caveats about bubbling matter."
+    },
+    {
+      "title": "Homological mirror symmetry in dimension one",
+      "duration": "3–4 weeks",
+      "goal": "See the full correspondence in the elliptic curve, where complex and symplectic geometry can both be made explicit.",
+      "topics": [
+        "Kontsevich’s homological formulation of mirror symmetry",
+        "The mirror dual torus and Lagrangian branes versus coherent sheaves",
+        "Intersection numbers versus Ext groups",
+        "Holomorphic polygons versus theta-function multiplication",
+        "Geometric equivalences, suitable triangulated and idempotent-complete enhancements"
+      ],
+      "readings": [
+        {
+          "title": "Homological Algebra of Mirror Symmetry",
+          "authors": "Maxim Kontsevich",
+          "url": "https://arxiv.org/abs/alg-geom/9411018",
+          "assignment": "Read the founding formulation and examples, interpreting the categories using the prior phases."
+        },
+        {
+          "title": "Categorical Mirror Symmetry: The Elliptic Curve",
+          "authors": "Alexander Polishchuk, Eric Zaslow",
+          "url": "https://arxiv.org/abs/math/9801119",
+          "assignment": "Main proof study: trace the object dictionary and comparison between morphisms and compositions."
+        },
+        {
+          "title": "Homological Mirror Symmetry in Dimension One",
+          "authors": "Bernd Kreussler",
+          "url": "https://arxiv.org/abs/math/0012018",
+          "assignment": "Optional follow-up for nontransverse cases; this completes the equivalence in the weaker categorical formulation of HMS studied by Polishchuk and Zaslow."
+        },
+        {
+          "title": "Lectures on Mirror Symmetry, Derived Categories, and D-branes",
+          "authors": "Anton Kapustin, Dmitri Orlov",
+          "url": "https://arxiv.org/abs/math/0308173",
+          "assignment": "Read selectively for the physical motivation and a broader brane picture."
+        }
+      ],
+      "exercises": [
+        "Choose two primitive slopes on the symplectic torus, count their intersection points, and compare with Euler characteristics of their corresponding B-model sheaves.",
+        "Use Riemann–Roch on an elliptic curve to compute dimensions of cohomology groups for positive- and negative-degree line bundles.",
+        "Trace one explicit composition of two morphisms in Polishchuk–Zaslow, interpreting the theta-function sum as triangle counts.",
+        "Write a statement of HMS that specifies the necessary derived/split-closed category and coefficient choices rather than treating bare Lagrangians and sheaves as the entire categories."
+      ],
+      "checkpoint": "You can present the elliptic mirror correspondence, including an example of both morphisms and composition, and explain why matching Euler characteristics alone is not an equivalence proof."
+    },
+    {
+      "title": "SYZ: geometric mirror construction and degeneration",
+      "duration": "3–4 weeks",
+      "goal": "Return to your differential-geometric interests by connecting special Lagrangian fibrations, metric collapse and mirror construction.",
+      "topics": [
+        "Calibrations and special Lagrangians, phase and holomorphic volume forms",
+        "Torus fibrations, affine base, fiberwise dualization and local systems",
+        "Semi-flat metrics and complex structures",
+        "Singular fibers, monodromy and instanton corrections",
+        "Toric degenerations, discrete Legendre transform and Gross–Siebert program"
+      ],
+      "readings": [
+        {
+          "title": "Mirror Symmetry is T-Duality",
+          "authors": "Andrew Strominger, Shing-Tung Yau, Eric Zaslow",
+          "url": "https://arxiv.org/abs/hep-th/9606040",
+          "assignment": "Read the original motivation and conjectural geometric construction; keep its physical argument distinct from mathematical proof."
+        },
+        {
+          "title": "Mirror Symmetry and the Strominger-Yau-Zaslow conjecture",
+          "authors": "Mark Gross",
+          "url": "https://arxiv.org/abs/1212.4220",
+          "assignment": "Primary reading: follow the progression from special Lagrangian fibrations to algebro-geometric degenerations."
+        },
+        {
+          "title": "Special Lagrangian Fibrations II: Geometry",
+          "authors": "Mark Gross",
+          "url": "https://arxiv.org/abs/math/9809072",
+          "assignment": "Optional differential-geometric deep dive; focus on semi-flat constructions and K3 geometry."
+        },
+        {
+          "title": "Affine manifolds, log structures, and mirror symmetry",
+          "authors": "Mark Gross, Bernd Siebert",
+          "url": "https://arxiv.org/abs/math/0211094",
+          "assignment": "Read as an introduction to the logarithmic/tropical program; distinguish its algebro-geometric objects from actual metric special Lagrangians."
+        }
+      ],
+      "exercises": [
+        "For a flat complex torus, compute which linear real subtori are special Lagrangian for a chosen phase.",
+        "Construct the dual torus fibration fiberwise, using unitary local systems as dual torus coordinates.",
+        "Compute the dual holonomy of a two-dimensional integral affine base with a prescribed unipotent monodromy matrix.",
+        "Explain what fails in naive fiberwise T-duality near a singular torus fiber and why instanton corrections can matter."
+      ],
+      "checkpoint": "Explain semi-flat SYZ, the role of singular fibers and wall-crossing, and the distinction between the geometric conjecture and established results."
+    },
+    {
+      "title": "Research directions: toric mirrors, flops and beyond",
+      "duration": "3+ weeks",
+      "goal": "Choose a coherent direction for research-level browsing after understanding the main models.",
+      "topics": [
+        "Batyrev mirror pairs and reflexive polytopes",
+        "Landau–Ginzburg mirrors versus compact Calabi–Yau mirrors",
+        "Birational geometry, crepant resolutions and derived equivalences",
+        "Deformation and versality techniques for HMS",
+        "Recent generalizations and links to K3 geometry"
+      ],
+      "readings": [
+        {
+          "title": "Dual Polyhedra and Mirror Symmetry for Calabi-Yau Hypersurfaces in Toric Varieties",
+          "authors": "Victor Batyrev",
+          "url": "https://arxiv.org/abs/alg-geom/9310003",
+          "assignment": "Read the mirror construction via dual reflexive polytopes and work through a simple example."
+        },
+        {
+          "title": "Mirror Symmetry",
+          "authors": "Kentaro Hori, Cumrun Vafa",
+          "url": "https://arxiv.org/abs/hep-th/0002222",
+          "assignment": "Optional Landau–Ginzburg route; begin with the mirror superpotential for elementary toric Fano examples."
+        },
+        {
+          "title": "Flops and derived categories",
+          "authors": "Tom Bridgeland",
+          "url": "https://arxiv.org/abs/math/0009053",
+          "assignment": "Read the main theorem in detail, relating the construction to small resolutions, flops and your MMP interests."
+        },
+        {
+          "title": "Versality in mirror symmetry",
+          "authors": "Nick Sheridan",
+          "url": "https://arxiv.org/abs/1804.00616",
+          "assignment": "Study this survey to see how deformation and generation arguments establish HMS in higher dimensions."
+        },
+        {
+          "title": "Homological Mirror Symmetry for Calabi-Yau hypersurfaces in projective space",
+          "authors": "Nick Sheridan",
+          "url": "https://arxiv.org/abs/1111.0632",
+          "assignment": "Research-level destination; read the introduction, theorem and proof architecture, then follow a single technical ingredient."
+        },
+        {
+          "title": "Homological mirror symmetry for Batyrev mirror pairs",
+          "authors": "Sheel Ganatra, Andrew Hanlon, Jeff Hicks, Daniel Pomerleano, Nick Sheridan",
+          "url": "https://arxiv.org/abs/2406.05272",
+          "assignment": "Recent research paper; examine hypotheses and how the general theorem extends beyond projective hypersurfaces."
+        }
+      ],
+      "exercises": [
+        "Find a planar lattice reflexive polytope and its polar, checking reflexivity and swapping the roles of the dual lattices.",
+        "For the Landau–Ginzburg mirror of projective one-space, W(z)=z+q/z, calculate its critical points and compare the Jacobian algebra with the small quantum cohomology.",
+        "Explain how a threefold flop can preserve the appropriate derived categorical data while changing geometric models.",
+        "Choose one advanced paper and produce a two-page précis: statement, hypotheses, examples, proof strategy, key lemmas and questions."
+      ],
+      "checkpoint": "You can identify which form of mirror symmetry a research paper proves, which assumptions it needs, and which geometric machinery it uses."
+    }
+  ],
+  "routes": [
+    {
+      "title": "Geometric/analytic route",
+      "text": "Follow phases 1 and 3, then phase 7 earlier if special Lagrangians and metric collapse are especially motivating. Return to phases 2, 4 and 5 before attempting the full HMS theorem. This aligns best with your Kähler, holomorphic map and analytic geometry interests."
+    },
+    {
+      "title": "Enumerative route",
+      "text": "Follow phases 1, 3 and 4, and use the quintic computation as your first substantial project. Then build phases 2, 5 and 6 to understand the categorification."
+    },
+    {
+      "title": "Birational and algebraic route",
+      "text": "Prioritize phase 2, then 4 and 8. Use Fourier–Mukai transforms, flops, toric geometry and the Landau–Ginzburg example as motivation while learning the symplectic side."
+    },
+    {
+      "title": "HMS route",
+      "text": "Follow phases 1–6 in order. A solid understanding of derived sheaves and elementary Floer theory matters more than knowing every theorem in either field."
+    }
+  ],
+  "capstone": [
+    "Produce an 8–12 page self-contained exposition of the symplectic and complex elliptic curves, the corresponding Hodge data, the A- and B-brane dictionary, one example of matched morphisms, and the SYZ dual torus fibration.",
+    "Include at least one rigorous calculation (e.g. Ext on the elliptic curve, torus intersection pairing, or a Picard–Fuchs solution) and write down assumptions before using a theorem.",
+    "Optional second project: explain the quintic mirror construction and the route from period to curve count, stating which mirror theorem justifies each transition.",
+    "Finish with a short research note identifying a question you would like to understand further about Calabi–Yau degenerations, flops, or mirror constructions."
+  ]
+}
