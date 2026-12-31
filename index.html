@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A personal geometry library and mathematical roadmap into mirror symmetry.">
 <title>The Geometry Reading Room</title>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="journal-katex.css?v=0.19.6">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -102,8 +103,17 @@
         <div><h2 id="journal-editor-title">Today’s entry</h2><p class="muted" id="journal-date"></p></div>
         <button type="button" class="secondary" id="journal-today" hidden>Back to today</button>
       </div>
-      <label for="journal-text">What did you learn?</label>
-      <textarea id="journal-text" rows="7" maxlength="20000" required placeholder="Write about anything you learned today — a theorem, an idea, a proof, or a small insight."></textarea>
+      <div class="journal-compose">
+        <div class="journal-write-pane">
+          <label for="journal-text">What did you learn?</label>
+          <textarea id="journal-text" rows="8" maxlength="20000" required aria-describedby="journal-format-help" placeholder="Write about anything you learned today — a theorem, an idea, a proof, or a small insight."></textarea>
+        </div>
+        <div class="journal-preview-pane">
+          <h3 id="journal-preview-heading">Live preview</h3>
+          <div class="journal-preview" id="journal-preview" aria-labelledby="journal-preview-heading"><p class="muted">Your formatted notes appear here as you type.</p></div>
+        </div>
+      </div>
+      <p class="journal-format-help" id="journal-format-help">Math: <code>$x^2$</code> inline, <code>$$...$$</code> displayed. Start a line with <code>- </code> for a bullet; press Enter to continue or twice to finish.</p>
       <div class="journal-editor-foot"><button type="submit" class="primary" id="journal-save">Save today’s entry</button><span class="muted" id="journal-status" role="status" aria-live="polite"></span></div>
       <p class="journal-private">Your journal stays in this browser. Export progress &amp; journal to keep a backup.</p>
     </form>
@@ -119,6 +129,8 @@
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="data.js?v=3"></script>
-<script src="app.js?v=4"></script>
+<script src="journal-katex.min.js?v=0.19.6"></script>
+<script src="journal-format.js?v=1"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # The Geometry Reading Room
 
-A static, dependency-free geometry reading library organized around the 25 chapters of *A Geometer’s Theorem Arsenal*, with an eight-stage, geometry-first mirror symmetry roadmap, an eight-module physics-for-mathematicians companion, a 104-problem exercise workbook, and a private daily learning journal. Each broad topic has separate sections for expository readings (especially established textbooks and authoritative surveys) and research papers (especially landmark original work).
+A static geometry reading library organized around the 25 chapters of *A Geometer’s Theorem Arsenal*, with an eight-stage, geometry-first mirror symmetry roadmap, an eight-module physics-for-mathematicians companion, a 104-problem exercise workbook, and a private daily learning journal. Each broad topic has separate sections for expository readings (especially established textbooks and authoritative surveys) and research papers (especially landmark original work).
 
 ## Open locally
 
@@ -27,3 +27,7 @@ A personal GitHub Pages site ordinarily serves content publicly, even when its s
 - `index.html`, `styles.css`, and `app.js`: site layout, theme, and interactivity.
 
 Every entry includes authors. Years refer to the original publication or linked preprint/edition as applicable. Suggested reading levels are editorial judgments; recent research preprints are not necessarily peer-reviewed. The roadmap is paced at approximately 26–32 weeks at 6–8 hours per week, flexible according to background. All reading links are external, and the site stores no papers themselves.
+
+## Writing journal entries
+
+The editor preserves source text and shows a live, formatted preview. Use single dollars or \(…\) for inline TeX, and double dollars or \[…\] for display TeX. Start a line with a dash followed by a space to create a bullet; Enter continues a list and Enter on an empty bullet ends it. Both the preview and saved history render math and lists. KaTeX 0.19.6 is bundled in `journal-katex.min.js` and `journal-katex.css` (embedded fonts); see `KATEX-LICENSE.txt`. Math rendering runs entirely in the browser with untrusted commands disabled. No note text leaves the browser.

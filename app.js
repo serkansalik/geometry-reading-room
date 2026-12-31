@@ -215,6 +215,14 @@ const journalInput=$("#journal-text");
 let journalDay=localDay();
 let journalEditingPast=false;
 let journalBaseline="";
+function renderJournalPreview(){
+ const preview=$("#journal-preview");
+ if(journalInput.value.trim())JournalFormat.render(preview,journalInput.value);
+ else preview.replaceChildren(el("p","muted","Your formatted notes appear here as you type."));
+}
+let journalPreviewTimer;
+function queueJournalPreview(){clearTimeout(journalPreviewTimer);journalPreviewTimer=setTimeout(renderJournalPreview,60)}
+
 function dateLabel(day){
  return new Intl.DateTimeFormat(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"}).format(new Date(day+"T12:00:00"));
 }
@@ -230,6 +238,7 @@ function loadJournalDay(day){
  journalDay=day;journalEditingPast=day!==localDay();
  journalBaseline=savedData.journal[day]?.text||"";
  journalInput.value=journalBaseline;
+ renderJournalPreview();
  journalEditorHeader();
  $("#journal-status").textContent=journalBaseline?"Saved":"";
 }
@@ -263,7 +272,7 @@ function journalHistory(){
   });
   remove.setAttribute("aria-label","Delete entry for "+dateLabel(day));
   actions.append(edit,remove);head.append(date,actions);
-  card.append(head,el("p","journal-entry-text",entry.text));root.append(card);
+  const body=el("div","journal-entry-text");JournalFormat.render(body,entry.text);card.append(head,body);root.append(card);
  }
 }
 function refreshJournal(){
@@ -284,11 +293,12 @@ $("#journal-form").addEventListener("submit",e=>{
   return;
  }
  journalBaseline=text;journalInput.value=text;
+ renderJournalPreview();
  journalEditorHeader();journalHistory();
  $("#journal-status").textContent="Saved";
  toast("Journal entry saved");
 });
-journalInput.addEventListener("input",()=>{$("#journal-status").textContent=journalDirty()?"Unsaved changes":journalBaseline?"Saved":""});
+JournalFormat.attach(journalInput,()=>{$("#journal-status").textContent=journalDirty()?"Unsaved changes":journalBaseline?"Saved":"";queueJournalPreview()});
 $("#journal-today").addEventListener("click",()=>changeJournalDay(localDay()));
 window.addEventListener("focus",()=>{if(state.view==="journal")refreshJournal()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&state.view==="journal")refreshJournal()});

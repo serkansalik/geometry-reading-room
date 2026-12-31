@@ -85,3 +85,24 @@
 .journal-entry-text{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px;line-height:1.65;font-size:15px}
 @media(max-width:1050px){.journal-body{padding:25px}}
 @media(max-width:740px){.journal-body{padding:23px 18px 35px}.journal-editor,.journal-entry{padding:17px}.journal-editor textarea{font-size:16px}.journal-hero h1{font-size:48px}.journal-summary{gap:20px 30px}}
+
+/* Journal source editor and live formatted preview. */
+.journal-compose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.journal-write-pane,.journal-preview-pane{display:flex;flex-direction:column;min-width:0}
+.journal-compose label,.journal-preview-pane h3{font-family:inherit;font-size:14px;font-weight:650;line-height:1.55;margin:0 0 8px}
+.journal-compose textarea{flex:1;min-height:225px;font-size:15px;line-height:1.6}
+.journal-preview{flex:1;min-height:225px;max-height:520px;overflow:auto;padding:14px 15px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+.journal-preview>.muted{margin:0}
+.journal-format-help{font-size:12px;color:var(--muted);line-height:1.6;margin:9px 0 0}
+.journal-format-help code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--bg);padding:2px 4px;border-radius:4px;color:var(--accent-dark);white-space:pre}
+.journal-entry-text,.journal-preview{white-space:normal}
+.journal-preview p,.journal-entry-text p{margin:0;white-space:pre-wrap}
+.journal-preview ul,.journal-entry-text ul{list-style:disc;padding-left:1.45em;margin:.2em 0 .5em}
+.journal-preview li,.journal-entry-text li{white-space:pre-wrap;padding-left:.15em;margin:.25em 0}
+.journal-line-gap{height:.7em}
+.journal-math-inline{display:inline}
+.journal-math-display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;margin:.25em 0}
+.journal-math-display>.katex-display{margin:.55em 0}
+.journal-math-unfinished{white-space:pre-wrap}
+.journal-preview .katex,.journal-entry-text .katex{font-size:1.12em;white-space:nowrap}
+@media(max-width:1050px){.journal-compose{grid-template-columns:1fr}.journal-preview{min-height:115px;max-height:450px}.journal-compose textarea{min-height:180px}}
