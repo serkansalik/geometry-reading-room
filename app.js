@@ -2,10 +2,11 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const papers=window.PAPERS, plan=window.MIRROR_PLAN, physics=window.PHYSICS_TRACK;
 const key="geometry-reading-room-v1";
-let savedData={bookmarks:{},statuses:{},phases:{},physics:{},theme:"light"};
+let savedData={bookmarks:{},statuses:{},phases:{},physics:{},journal:{},theme:"light"};
 try{const previous=JSON.parse(localStorage.getItem(key)||"null");if(previous&&typeof previous==="object")savedData={...savedData,...previous}}catch{}
 if(!savedData.physics||typeof savedData.physics!=="object")savedData.physics={};
-function persist(){try{localStorage.setItem(key,JSON.stringify(savedData));}catch{}}
+function persist(){try{localStorage.setItem(key,JSON.stringify(savedData));return true}catch{return false}}
+savedData.journal=normalizeJournal(savedData.journal);
 const fields={topic:$("#topic-filter"),type:$("#type-filter"),level:$("#level-filter"),status:$("#status-filter"),sort:$("#sort"),search:$("#search")};
 const topics=[...new Set(papers.map(p=>p.topic))];
 const topicMeta=window.TOPIC_META||{};
@@ -29,6 +30,7 @@ function updateCounts(){
  const read=papers.filter(p=>status(p)==="read").length;
  $("#read-total").textContent=read;$("#library-progress").style.width=(100*read/papers.length)+"%";
  $("#nav-total").textContent=papers.length;$("#nav-saved").textContent=papers.filter(bookmarked).length;
+ $("#nav-journal").textContent=Object.keys(savedData.journal).length||"";
  const complete=plan.phases.filter((p,i)=>savedData.phases[i]).length;
  $("#road-completion").textContent=complete+" of "+plan.phases.length+" stages complete";
  $("#road-progress").style.width=(complete*100/plan.phases.length)+"%";
@@ -90,18 +92,19 @@ function render(){
   block.addEventListener("toggle",()=>{if(block.open)openTopics.add(t);else openTopics.delete(t)});
  }
  $("#empty").hidden=!!a.length;$("#more").hidden=true;
- $$("#side-topics button").forEach(b=>b.classList.toggle("active",!["roadmap","physics"].includes(state.view)&&fields.topic.value===b.dataset.topic))
+ $$("#side-topics button").forEach(b=>b.classList.toggle("active",!["roadmap","physics","journal"].includes(state.view)&&fields.topic.value===b.dataset.topic))
 }
 function resetFilters(){for(const [k,v] of Object.entries(fields))v.value=k==="sort"?"curated":"";state.limit=24;render()}
 function setView(view,reset=true){
- if(!["library","saved","roadmap","physics"].includes(view))view="library";
+ if(!["library","saved","roadmap","physics","journal"].includes(view))view="library";
  const road=view==="roadmap"||view==="physics";
- state.view=view;document.title=(view==="physics"?"Physics for mathematicians":view==="roadmap"?"Mirror symmetry":view==="saved"?"Reading list":"Library")+" · Geometry Reading Room";
- $("#library-view").hidden=road;$("#roadmap-view").hidden=!road;
+ state.view=view;document.title=(view==="physics"?"Physics for mathematicians":view==="roadmap"?"Mirror symmetry":view==="saved"?"Reading list":view==="journal"?"Learning journal":"Library")+" · Geometry Reading Room";
+ $("#library-view").hidden=road||view==="journal";$("#roadmap-view").hidden=!road;$("#journal-view").hidden=view!=="journal";
+ if(view==="journal")refreshJournal();
  $("#math-roadmap").hidden=view!=="roadmap";$("#physics-roadmap").hidden=view!=="physics";
  $("#math-hero-actions").hidden=view!=="roadmap";$("#physics-hero-actions").hidden=view!=="physics";
  $("#road-intro").textContent=view==="physics"?physics.intro:plan.intro;
- $("#breadcrumb").textContent={library:"Library",saved:"Reading list",roadmap:"Mirror symmetry",physics:"Mirror symmetry / Physics"}[view];
+ $("#breadcrumb").textContent={library:"Library",saved:"Reading list",roadmap:"Mirror symmetry",physics:"Mirror symmetry / Physics",journal:"Learning journal"}[view];
  $$(".navigation button").forEach(b=>b.classList.toggle("active",b.dataset.view===(road?"roadmap":view)));
  $$(".road-tabs button").forEach(b=>{b.classList.toggle("active",b.dataset.view===view);if(b.dataset.view===view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  $("#library-title").replaceChildren(...(view==="saved"?[document.createTextNode("Your reading list"),el("span","title-period",".")]:[document.createTextNode("The Geometry"),el("br"),document.createTextNode("Reading Room"),el("span","title-period",".")]));
@@ -172,16 +175,122 @@ physics.modules.forEach((m,i)=>{
 $("#theme-toggle").addEventListener("click",()=>{savedData.theme=savedData.theme==="dark"?"light":"dark";document.documentElement.classList.toggle("dark",savedData.theme==="dark");persist()});
 document.documentElement.classList.toggle("dark",savedData.theme==="dark");
 $("#menu-toggle").addEventListener("click",()=>$(".sidebar").classList.toggle("open"));
-document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){e.preventDefault();if(["roadmap","physics"].includes(state.view))setView("library");fields.search.focus()}if(e.key==="Escape")$(".sidebar").classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){e.preventDefault();if(["roadmap","physics","journal"].includes(state.view))setView("library");fields.search.focus()}if(e.key==="Escape")$(".sidebar").classList.remove("open")});
 $("#export-progress").addEventListener("click",()=>{
- const blob=new Blob([JSON.stringify(savedData,null,2)],{type:"application/json"});const u=URL.createObjectURL(blob);const a=el("a");a.href=u;a.download="geometry-reading-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast("Reading progress exported")
+ const blob=new Blob([JSON.stringify(savedData,null,2)],{type:"application/json"});const u=URL.createObjectURL(blob);const a=el("a");a.href=u;a.download="geometry-reading-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast("Progress and journal exported")
 });
 $("#progress-import").addEventListener("change",async e=>{
  try{const file=e.target.files[0];if(!file)return;const d=JSON.parse(await file.text());
  if(!d||typeof d!=="object"||!d.bookmarks||!d.statuses||!d.phases)throw Error("Invalid progress file");
  const bookmarks={},statuses={},phases={},physicsProgress={};for(const p of papers){if(d.bookmarks[p.id]===true)bookmarks[p.id]=true;if(["unread","reading","read"].includes(d.statuses[p.id]))statuses[p.id]=d.statuses[p.id]}
- plan.phases.forEach((p,i)=>{if(d.phases[i]===true)phases[i]=true});physics.modules.forEach(m=>{if(d.physics?.[m.id]===true)physicsProgress[m.id]=true});savedData={bookmarks,statuses,phases,physics:physicsProgress,theme:d.theme==="dark"?"dark":"light"};persist();
+ plan.phases.forEach((p,i)=>{if(d.phases[i]===true)phases[i]=true});physics.modules.forEach(m=>{if(d.physics?.[m.id]===true)physicsProgress[m.id]=true});const journal={...savedData.journal};
+ for(const [day,entry] of Object.entries(normalizeJournal(d.journal))){
+  if(!journal[day]||entry.updatedAt>journal[day].updatedAt)journal[day]=entry;
+ }
+ const previous=savedData;
+ savedData={bookmarks,statuses,phases,physics:physicsProgress,journal,theme:d.theme==="dark"?"dark":"light"};
+ if(!persist()){savedData=previous;throw Error("Could not save progress")}
  location.reload()
  }catch{toast("Could not import that progress file")}finally{e.target.value=""}
 });
+// Daily reflections are stored only in this browser; one editable entry per local calendar day.
+function localDay(date=new Date()){
+ return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
+}
+function validDay(day){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return false;
+ const d=new Date(day+"T12:00:00");
+ return !Number.isNaN(d.getTime())&&localDay(d)===day;
+}
+function normalizeJournal(raw){
+ const entries={};
+ if(!raw||typeof raw!=="object"||Array.isArray(raw))return entries;
+ for(const [day,item] of Object.entries(raw)){
+  if(!validDay(day)||!item||typeof item.text!=="string"||!item.text.trim()||item.text.length>20000)continue;
+  entries[day]={text:item.text,updatedAt:typeof item.updatedAt==="string"&&!Number.isNaN(Date.parse(item.updatedAt))?new Date(item.updatedAt).toISOString():""};
+ }
+ return entries;
+}
+const journalInput=$("#journal-text");
+let journalDay=localDay();
+let journalEditingPast=false;
+let journalBaseline="";
+function dateLabel(day){
+ return new Intl.DateTimeFormat(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"}).format(new Date(day+"T12:00:00"));
+}
+function journalDirty(){return journalInput.value!==journalBaseline}
+function journalEditorHeader(){
+ const today=journalDay===localDay();
+ $("#journal-editor-title").textContent=today?"Today’s entry":"Edit entry";
+ $("#journal-date").textContent=dateLabel(journalDay);
+ $("#journal-save").textContent=savedData.journal[journalDay]?"Update entry":today?"Save today’s entry":"Save entry";
+ $("#journal-today").hidden=today;
+}
+function loadJournalDay(day){
+ journalDay=day;journalEditingPast=day!==localDay();
+ journalBaseline=savedData.journal[day]?.text||"";
+ journalInput.value=journalBaseline;
+ journalEditorHeader();
+ $("#journal-status").textContent=journalBaseline?"Saved":"";
+}
+function changeJournalDay(day){
+ if(journalDay===day){journalInput.focus();return}
+ if(journalDirty()&&!window.confirm("Discard your unsaved changes?"))return;
+ loadJournalDay(day);journalInput.focus();
+ $("#journal-form").scrollIntoView({block:"start",behavior:"smooth"});
+}
+function journalHistory(){
+ const entries=Object.entries(savedData.journal).sort(([a],[b])=>b.localeCompare(a));
+ $("#journal-total").textContent=entries.length;
+ $("#journal-month").textContent=entries.filter(([day])=>day.slice(0,7)===localDay().slice(0,7)).length;
+ $("#nav-journal").textContent=entries.length||"";
+ $("#journal-history-count").textContent=entries.length?entries.length+" "+(entries.length===1?"day of learning":"days of learning"):"";
+ $("#journal-empty").hidden=entries.length>0;
+ const root=$("#journal-entries");root.replaceChildren();
+ for(const [day,entry] of entries){
+  const card=el("article","journal-entry");
+  const head=el("div","journal-entry-head");
+  const date=el("h3","",dateLabel(day));
+  const actions=el("div","journal-entry-actions");
+  const edit=button("Edit","text-button",()=>changeJournalDay(day));
+  edit.setAttribute("aria-label","Edit entry for "+dateLabel(day));
+  const remove=button("Delete","text-button journal-delete",()=>{
+   if(!window.confirm("Delete the journal entry for "+dateLabel(day)+"?"))return;
+   delete savedData.journal[day];
+   if(!persist()){savedData.journal[day]=entry;toast("Could not delete the entry. Try again.");return}
+   if(journalDay===day){loadJournalDay(localDay())}
+   journalHistory();toast("Journal entry deleted");
+  });
+  remove.setAttribute("aria-label","Delete entry for "+dateLabel(day));
+  actions.append(edit,remove);head.append(date,actions);
+  card.append(head,el("p","journal-entry-text",entry.text));root.append(card);
+ }
+}
+function refreshJournal(){
+ // Reopen today on a new day, unless the user is working on a historical entry or draft.
+ if(!journalEditingPast&&journalDay!==localDay()&&!journalDirty())loadJournalDay(localDay());
+ else journalEditorHeader();
+ journalHistory();
+}
+$("#journal-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const text=journalInput.value.trim();
+ if(!text){$("#journal-status").textContent="Write a little about what you learned first.";journalInput.focus();return}
+ const previous=savedData.journal[journalDay];
+ savedData.journal[journalDay]={text,updatedAt:new Date().toISOString()};
+ if(!persist()){
+  if(previous)savedData.journal[journalDay]=previous;else delete savedData.journal[journalDay];
+  $("#journal-status").textContent="Could not save. Your text is still here; try again or copy it somewhere safe.";
+  return;
+ }
+ journalBaseline=text;journalInput.value=text;
+ journalEditorHeader();journalHistory();
+ $("#journal-status").textContent="Saved";
+ toast("Journal entry saved");
+});
+journalInput.addEventListener("input",()=>{$("#journal-status").textContent=journalDirty()?"Unsaved changes":journalBaseline?"Saved":""});
+$("#journal-today").addEventListener("click",()=>changeJournalDay(localDay()));
+window.addEventListener("focus",()=>{if(state.view==="journal")refreshJournal()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&state.view==="journal")refreshJournal()});
+loadJournalDay(localDay());
 setView(location.hash.slice(1)||"library");updateCounts();

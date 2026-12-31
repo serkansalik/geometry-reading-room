@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A personal geometry library and mathematical roadmap into mirror symmetry.">
 <title>The Geometry Reading Room</title>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -17,11 +17,12 @@
     <button data-view="library" class="active"><svg viewBox="0 0 24 24"><path d="M4 5h5v14H4zM10 5h5v14h-5zM16 6l3-1 4 13-4 1z"/></svg> Library <span id="nav-total"></span></button>
     <button data-view="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg> Reading list <span id="nav-saved"></span></button>
     <button data-view="roadmap"><svg viewBox="0 0 24 24"><path d="M3 19l6-11 5 6 7-10M17 4h4v4"/></svg> Mirror symmetry</button>
+    <button data-view="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2zM5 17h14M9 7h6M9 11h6"/></svg> Learning journal <span id="nav-journal"></span></button>
   </nav>
   <div class="sidebar-divider"></div>
   <div class="side-label">Theorem arsenal topics</div>
   <div id="side-topics" class="side-topics"></div>
-  <div class="sidebar-foot"><div class="side-label">Your progress</div><div class="side-progress"><span id="read-total">0</span> papers read</div><div class="progress-track"><div id="library-progress"></div></div><button class="quiet-button" id="export-progress">Export reading progress</button><label for="progress-import" class="quiet-button import-label">Import reading progress</label><input id="progress-import" type="file" accept=".json,application/json" hidden></div>
+  <div class="sidebar-foot"><div class="side-label">Your progress</div><div class="side-progress"><span id="read-total">0</span> papers read</div><div class="progress-track"><div id="library-progress"></div></div><button class="quiet-button" id="export-progress">Export progress &amp; journal</button><label for="progress-import" class="quiet-button import-label">Import progress &amp; journal</label><input id="progress-import" type="file" accept=".json,application/json" hidden></div>
 </aside>
 <main id="main">
 <header class="topbar"><button id="menu-toggle" aria-label="Open navigation">☰</button><span class="topbar-title" id="breadcrumb">Library</span><button class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">◐ <span>Appearance</span></button></header>
@@ -86,11 +87,38 @@
     </div>
   </div>
 </section>
+<section id="journal-view" class="view" hidden>
+  <div class="road-hero journal-hero">
+    <h1>Learning journal<span class="title-period">.</span></h1>
+    <p>Keep a record of the things you understand a little better each day. Small steps count.</p>
+    <div class="journal-summary" aria-label="Journal progress">
+      <div><strong id="journal-total">0</strong><span>Learning days recorded</span></div>
+      <div><strong id="journal-month">0</strong><span>Days recorded this month</span></div>
+    </div>
+  </div>
+  <div class="journal-body">
+    <form id="journal-form" class="journal-editor">
+      <div class="journal-editor-head">
+        <div><h2 id="journal-editor-title">Today’s entry</h2><p class="muted" id="journal-date"></p></div>
+        <button type="button" class="secondary" id="journal-today" hidden>Back to today</button>
+      </div>
+      <label for="journal-text">What did you learn?</label>
+      <textarea id="journal-text" rows="7" maxlength="20000" required placeholder="Write about anything you learned today — a theorem, an idea, a proof, or a small insight."></textarea>
+      <div class="journal-editor-foot"><button type="submit" class="primary" id="journal-save">Save today’s entry</button><span class="muted" id="journal-status" role="status" aria-live="polite"></span></div>
+      <p class="journal-private">Your journal stays in this browser. Export progress &amp; journal to keep a backup.</p>
+    </form>
+    <section class="journal-history" aria-labelledby="journal-history-heading">
+      <div class="section-head"><div><h2 id="journal-history-heading">Your learning history</h2><p id="journal-history-count"></p></div></div>
+      <div id="journal-entries"></div>
+      <div class="empty" id="journal-empty"><h3>No entries yet</h3><p>Your saved reflections will appear here, one day at a time.</p></div>
+    </section>
+  </div>
+</section>
 <footer><span>Geometry Reading Room</span><span>Links point to source records. Reading levels are editorial estimates. Progress is stored in this browser.</span></footer>
 </main>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="data.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

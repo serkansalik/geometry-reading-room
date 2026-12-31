@@ -1,6 +1,6 @@
 # The Geometry Reading Room
 
-A static, dependency-free geometry reading library organized around the 25 chapters of *A Geometer’s Theorem Arsenal*, with an eight-stage, geometry-first mirror symmetry roadmap, an eight-module physics-for-mathematicians companion, and a 104-problem exercise workbook. Each broad topic has separate sections for expository readings (especially established textbooks and authoritative surveys) and research papers (especially landmark original work).
+A static, dependency-free geometry reading library organized around the 25 chapters of *A Geometer’s Theorem Arsenal*, with an eight-stage, geometry-first mirror symmetry roadmap, an eight-module physics-for-mathematicians companion, a 104-problem exercise workbook, and a private daily learning journal. Each broad topic has separate sections for expository readings (especially established textbooks and authoritative surveys) and research papers (especially landmark original work).
 
 ## Open locally
 
@@ -13,7 +13,7 @@ Open `index.html` directly in a browser. No server, package installation or buil
 3. In the repository's **Settings → Pages**, choose **Deploy from a branch**, the `main` branch, and `/ (root)`. Save.
 4. Once deployment is ready, GitHub will show the website URL in Pages settings.
 
-A personal GitHub Pages site ordinarily serves content publicly, even when its source repository is private. The noindex directive discourages indexing but is **not** access control. The code contains no email address, raw conversation transcripts, or login secret. Bookmarks, reading status, completed stages, and appearance preferences remain in local browser storage; export/import lets you move them between browsers.
+A personal GitHub Pages site ordinarily serves content publicly, even when its source repository is private. The noindex directive discourages indexing but is **not** access control. The code contains no email address, raw conversation transcripts, or login secret. Bookmarks, reading status, completed stages, appearance preferences, and manually written daily journal entries remain in local browser storage; export/import lets you move them between browsers. Journal dates are automatically determined from the browser’s local calendar day. Importing older backups preserves journal entries; for matching dates, the most recently edited entry is kept. Journal entries are not uploaded to GitHub or sent to a server.
 
 ## Change the paper list or study plan
 
